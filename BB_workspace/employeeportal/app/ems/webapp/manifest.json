@@ -1,0 +1,205 @@
+{
+  "_version": "1.85.0",
+  "sap.app": {
+    "id": "com.bb.ems",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.25.0",
+      "toolsId": "259d6eca-bef0-4627-9645-89087b51c223"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/employee/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.148.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.uxap": {},
+        "sap.ui.layout": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.bb.ems.i18n.i18n"
+        }
+      },
+      "": {
+  "type": "sap.ui.model.odata.v4.ODataModel",
+  "dataSource": "mainService",
+  "preload": true,
+  "settings": {
+    "synchronizationMode": "None",
+    "operationMode": "Server",
+    "autoExpandSelect": true,
+    "earlyRequests": true
+  }
+}
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.bb.ems.view",
+        "async": true,
+        "viewPath": "com.bb.ems.view"
+      },
+      "routes": [
+        {
+        "name": "Login",
+        "pattern": "",
+        "target": "Login"
+    },
+        {
+          "name": "RouteView1",
+          "pattern": "dashboard",
+          "target": [
+            "TargetView1"
+          ]
+        },
+        {
+          "name": "newEmployee",
+          "pattern": "employee",
+          "target": [
+            "newEmployeeView"
+          ]
+        },
+       {
+        "name": "employeeList",
+        "pattern": "employees",
+        "target": "employeeListView"
+       },
+      {
+        "name": "employeeDetail",
+        "pattern": "employeeDetail/{employeeId}",
+        "target": "employeeDetailView"
+      },
+      {
+        "name": "applyLeave",
+        "pattern": "applyLeave",
+        "target": "applyLeaveView"
+      },
+      {
+        "name": "approvals",
+        "pattern": "approvals",
+        "target": "approvalsView"
+      },
+      {
+        "name": "holidayList",
+        "pattern": "holidayList",
+        "target": "holidayListView"
+      },
+      {
+        "name": "myLeaveRequests",
+        "pattern": "myLeaveRequests",
+        "target": "myLeaveRequestsView"
+      },
+      {
+        "name": "myTasks",
+        "pattern": "myTasks",
+        "target": "myTasksView"
+      }
+      ],
+      "targets": {
+    "Login": {
+        "id": "Login",
+        "name": "Login"
+    },
+    "TargetView1": {
+        "id": "View1",
+        "name": "View1"
+    },
+    "newEmployeeView": {
+        "id": "newemp",
+        "name": "newemp"
+    },
+    "employeeListView": {
+        "id": "Employeelist",
+        "name": "Employeelist"
+    },
+    "employeeDetailView": {
+        "id": "empdetail",
+        "name": "empdetail"
+    },
+    "applyLeaveView": {
+        "id": "applyleave",
+        "name": "applyleave"
+    },
+    "approvalsView": {
+        "id": "Approvals",
+        "name": "Approvals"
+    },
+    "holidayListView": {
+        "id": "holidayList",
+        "name": "HolidayList"
+    },
+    "myLeaveRequestsView": {
+        "id": "myLeaveRequests",
+        "name": "MyLeaveRequests"
+    },
+    "myTasksView": {
+        "id": "TaskTracker",
+        "name": "TaskTracker"
+    }
+}
+    },
+    "rootView": {
+      "viewName": "com.bb.ems.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

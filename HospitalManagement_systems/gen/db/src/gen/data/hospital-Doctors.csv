@@ -1,0 +1,5 @@
+ID,doctorName,experience,hospital_ID,specialization_ID
+101,Dr Raj,10,1,1
+102,Dr Suresh,8,1,2
+103,Dr Priya,12,2,3
+104,Dr Anjali,6,2,4

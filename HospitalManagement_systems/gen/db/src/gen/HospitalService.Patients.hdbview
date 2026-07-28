@@ -1,0 +1,7 @@
+VIEW HospitalService_Patients AS SELECT
+  Patients_0.ID,
+  Patients_0.patientName,
+  Patients_0.age,
+  Patients_0.disease,
+  Patients_0.doctor_ID
+FROM hospital_Patients AS Patients_0

@@ -1,0 +1,105 @@
+<mvc:View controllerName="com.bb.ems.controller.Employeelist"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page
+        title="Employees">
+
+        <headerContent>
+
+            <Button
+                text="New Employee"
+                icon="sap-icon://add"
+                type="Emphasized"
+                press=".onCreateEmployee"/>
+
+        </headerContent>
+
+        <content>
+
+            <Table
+                id="employeeTable"
+                growing="true"
+                growingScrollToLoad="true"
+                mode="SingleSelectMaster"
+                items="{
+                    path:'/Employees',
+                    parameters:{
+                        $expand:'department,designation,location'
+                    }
+                }">
+
+                <columns>
+
+                    <Column width="14rem">
+                        <Text text="Employee Name"/>
+                    </Column>
+
+                    <Column width="16rem">
+                        <Text text="Official Email"/>
+                    </Column>
+
+                    <Column width="10rem">
+                        <Text text="Phone"/>
+                    </Column>
+
+                    <Column width="12rem">
+                        <Text text="Department"/>
+                    </Column>
+
+                    <Column width="12rem">
+                        <Text text="Designation"/>
+                    </Column>
+
+                    <Column width="12rem">
+                        <Text text="Location"/>
+                    </Column>
+
+                    <Column width="10rem">
+                        <Text text="Joining Date"/>
+                    </Column>
+
+                </columns>
+
+                <items>
+
+                    <ColumnListItem
+                        type="Navigation"
+                        press=".onEmployeePress">
+
+                        <cells>
+
+                            <ObjectIdentifier
+                                title="{firstName} {lastName}"
+                                text="{email}"/>
+
+                            <Text text="{officialEmail}"/>
+
+                            <Text text="{phone}"/>
+
+                            <Text text="{department/departmentName}"/>
+
+                            <Text text="{designation/designationName}"/>
+
+                            <Text text="{location/locationName}"/>
+
+                           <Text text="{
+                                path: 'joiningDate',
+                                type: 'sap.ui.model.odata.type.Date',
+                                formatOptions: {
+                                    pattern: 'dd-MM-yyyy'
+                                }
+                            }"/>
+
+                        </cells>
+
+                    </ColumnListItem>
+
+                </items>
+
+            </Table>
+
+        </content>
+
+    </Page>
+</mvc:View>

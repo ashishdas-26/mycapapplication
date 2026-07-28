@@ -1,0 +1,52 @@
+<mvc:View controllerName="odataproject.controller.Form"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:l="sap.ui.layout"
+	xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m">
+    <App id="app2">
+    <Page >
+    <VBox class="sapUiSmallMargin">
+		<f:SimpleForm
+			id="empform1" 
+			editable="true"
+			layout="ResponsiveGridLayout"
+			title="Address"
+			labelSpanXL="3"
+			labelSpanL="3"
+			labelSpanM="3"
+			labelSpanS="12"
+			adjustLabelSpan="false"
+			emptySpanXL="4"
+			emptySpanL="4"
+			emptySpanM="4"
+			emptySpanS="0"
+			columnsXL="1"
+			columnsL="1"
+			columnsM="1"
+			singleContainerFullSize="false" >
+			<f:content >
+				<Label text="ProductID" />
+				<Input id="prodid"/>
+				<Label text="ProductNAME" />
+				<Input id="prodname"></Input>
+				<Label text="ProductPrice" />
+				<Input type="Number" id="prodprice"></Input>
+				<Label text="ProductRating out of 5" />
+                <Input type="Number" id="prodrating"></Input>
+                <Label text="Description" />
+                <Input id="proddesc"></Input>
+				<Label text="DiscontinuedDate" />
+                <!-- <Input type="Date" id="prodDis"></Input> -->
+                <DatePicker id="prodDis"></DatePicker>
+				<Label text="ReleaseDate" />
+                <!-- <Input type="Date" id="prodRel"></Input> -->
+                <DatePicker id="prodRel"></DatePicker>
+				<Button press="clickon" text="create"></Button>
+				
+			</f:content>
+		</f:SimpleForm>
+	</VBox>
+    </Page>
+    </App>
+</mvc:View>

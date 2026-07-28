@@ -1,0 +1,922 @@
+<mvc:View
+    controllerName="badgebytesui.controller.View1"
+   xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:uxap="sap.uxap"
+    xmlns:core="sap.ui.core">
+    <HBox
+    justifyContent="SpaceBetween"
+    alignItems="Center"
+    width="100%"
+    class="topNavbar">
+
+    <!-- LOGO -->
+    <HBox
+        alignItems="Center"
+        class="logoArea">
+
+        <Image
+            src="controller/Images/image.png"
+            class="logoImg"/>
+
+    </HBox>
+
+    <!-- MENU -->
+    <HBox
+        id="desktopMenu"
+        alignItems="Center"
+        class="navMenu">
+
+        <Button
+            text="{i18n>home}"
+            class="navBtn"
+            type="Transparent"
+            press="onHomePress"/>
+
+        <Button
+            text="{i18n>services}"
+            class="navBtn"
+            type="Transparent"
+            press="onServicesPress"/>
+
+        <Button
+            text="{i18n>products}"
+            class="navBtn"
+            type="Transparent"
+            press="onProductsPress"/>
+         <Button
+            text="{i18n>location}"
+            class="navBtn"
+            type="Transparent"
+            press="onLocationPress"/>
+
+        <Button
+            text="{i18n>contactUs}"
+            class="navBtn"
+            type="Transparent"
+            press="onContactUsPress"/>
+
+        <Button
+            text="{i18n>About}"
+            class="navBtn"
+            type="Transparent"
+            press="onAboutPress"/>
+
+    </HBox>
+    <Button
+    id="mobileMenuBtn"
+    icon="sap-icon://menu2"
+    type="Transparent"
+    class="mobileMenuBtn"
+    press="onOpenMobileMenu"/>
+
+</HBox>
+
+<uxap:ObjectPageLayout
+    id="objectPage"
+    showTitleInHeaderContent="false"
+    showHeaderContent="false"
+    upperCaseAnchorBar="false"
+    showAnchorBar="false"
+    enableLazyLoading="true">
+
+    <!-- HEADER -->
+<!-- =====================================================
+     OBJECT PAGE HEADER
+===================================================== -->
+
+<uxap:headerTitle>
+
+    <uxap:ObjectPageDynamicHeaderTitle>
+
+        <!-- EXPANDED HEADER -->
+        <!-- <uxap:expandedHeading>
+
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                width="100%"
+                class="header"> -->
+
+                <!-- LOGO -->
+                <!-- <Image
+                    src="controller/Images/image.png"
+                    width="140px"
+                    class="logoImg"/> -->
+
+                <!-- NAVBAR -->
+                <!-- <HBox
+                    alignItems="Center"
+                    class="navBar">
+
+                    <Button
+                        text="Home"
+                        class="navItem"/>
+
+                    <Button
+                        text="Gallery"
+                        press="OnGallery"
+                        class="navItem"/>
+
+                    <Button
+                        text="Location"
+                        press="onLocation"
+                        class="navItem"/>
+
+                    <Button
+                        text="Contact us"
+                        press="onContactUs"
+                        class="navItem"/>
+
+                </HBox> -->
+<!-- 
+            </HBox>
+
+        </uxap:expandedHeading> -->
+
+        <!-- SNAPPED HEADER -->
+        <!-- <uxap:snappedHeading>
+
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                width="100%"
+                class="header snappedHeader">
+
+                <Image
+                    src="controller/Images/image.png"
+                    width="110px"
+                    class="logoImg"/>
+
+                <HBox
+                    alignItems="Center"
+                    class="navBar">
+
+                    <Button
+                        text="Home"
+                        class="navItem"/>
+
+                    <Button
+                        text="Gallery"
+                        press="OnGallery"
+                        class="navItem"/>
+
+                    <Button
+                        text="Location"
+                        press="onLocation"
+                        class="navItem"/>
+
+                    <Button
+                        text="Contact us"
+                        press="onContactUs"
+                        class="navItem"/>
+
+                </HBox>
+
+            </HBox>
+
+        </uxap:snappedHeading> -->
+
+    </uxap:ObjectPageDynamicHeaderTitle>
+
+</uxap:headerTitle>
+
+    <!-- HERO -->
+    <uxap:sections>
+
+        <uxap:ObjectPageSection id="homeSection" title="Home">
+
+            <uxap:subSections>
+
+                <uxap:ObjectPageSubSection
+                mode="Expanded"
+                class="noPaddingSection">
+
+                    <uxap:blocks>
+
+                       <VBox
+                            class="heroSection"
+                            width="100%"
+                            alignItems="Center"
+                            justifyContent="Center">
+
+                            <Title
+                                text="Welcome to Badgebytes"
+                                class="heroTitle"/>
+
+                            <Text
+                                text="Ignite Your Organizations to embrace Intelligent Business Solutions."
+                                class="heroSub"/>
+
+                        </VBox>
+
+                    </uxap:blocks>
+
+                </uxap:ObjectPageSubSection>
+
+            </uxap:subSections>
+
+        </uxap:ObjectPageSection>
+
+        <!-- OUR APPROACH -->
+
+        <uxap:ObjectPageSection title="Our Unique Approach">
+
+            <uxap:subSections>
+
+                <uxap:ObjectPageSubSection>
+
+                    <uxap:blocks>
+
+                        <VBox class="sectionWrapper">
+
+                            <Title
+                                text="OUR UNIQUE APPROACH"
+                                class="sectionTitle"/>
+
+                            <Text
+                                class="sectionSubText"
+                                text="We work collaboratively with our clients to create products that deliver immediate value and long-term progress."/>
+
+                            <Text
+                                class="sectionDesc"
+                                text="Badge bytes, Implementation, Application and Support services empower SAP enterprises across the world enabling adoption of SAP BTP and PaaS, SaaS technologies. Our wide-ranging solutions address all customer needs, from green field implementations to complex transformations across the enterprise. Our Tools and Accelerators equip organizations with innovative acumen to identify new revenue streams, outwit competitors, disrupt the industry and grow their business in the right direction."/>
+
+                        </VBox>
+
+                    </uxap:blocks>
+
+                </uxap:ObjectPageSubSection>
+
+            </uxap:subSections>
+
+        </uxap:ObjectPageSection>
+
+
+        <!-- CAROUSEL -->
+
+        <uxap:ObjectPageSection title="Highlights">
+
+            <uxap:subSections>
+
+                <uxap:ObjectPageSubSection>
+
+                    <uxap:blocks>
+
+                        <Carousel
+                            id="myCarousel"
+                            height="500px"
+                            class="customCarousel">
+
+                            <!-- Put your existing slides here -->
+                                <!-- SLIDE 1 -->
+                                    <VBox class="slide slide1">
+                                        <VBox class="overlay">
+                                            <Title text="Accelerate Growth" class="carouselTitle"/>
+                                            <Text text="SAP BTP solutions, powered by AI and SAP Build, will help you deliver against strategic business goals, at speed, allowing you to remain agile in the face of an ever-changing socio-economic landscape."
+                                                class="carouselText"/>
+                                        </VBox>
+                                    </VBox>
+
+                                    <!-- SLIDE 2 -->
+                                    <VBox class="slide slide2">
+                                        <VBox class="overlay">
+                                            <Title text="Complete Digital Transformation" class="carouselTitle"/>
+                                            <Text text="Each engagement begins with an examination of the client’s long-term goals and requirements. A thorough understanding of the client’s broader ecosystem yields comprehensive plans. Engineering teams design with business continuity in mind to prevent interruptions."
+                                                class="carouselText"/>
+                                        </VBox>
+                                    </VBox>
+
+                                    <!-- SLIDE 3 -->
+                                    <VBox class="slide slide3">
+                                        <VBox class="overlay">
+                                            <Title text="Deep Experience" class="carouselTitle"/>
+                                            <Text text="We have over a quarter-century of experience building custom software products for a wide range of industries. That means we can hit the ground running."
+                                                class="carouselText"/>
+                                        </VBox>
+                                    </VBox>
+
+                                    <!-- SLIDE 4 -->
+                                    <VBox class="slide slide4">
+                                        <VBox class="overlay">
+                                            <Title text="Business Continuity" class="carouselTitle"/>
+                                            <Text text="We carefully study and understand your technical environment and deploy them without disrupting your ongoing business."
+                                                class="carouselText"/>
+                                        </VBox>
+                                    </VBox>
+
+                                    <!-- SLIDE 5 -->
+                                    <VBox class="slide slide5">
+                                        <VBox class="overlay">
+                                            <Title text="Dedicated Teams" class="carouselTitle"/>
+                                            <Text text="We build dedicated, high-performing teams of expert engineers for each client."
+                                                class="carouselText"/>
+                                        </VBox>
+                                    </VBox>
+
+                        </Carousel>
+
+                    </uxap:blocks>
+
+                </uxap:ObjectPageSubSection>
+
+            </uxap:subSections>
+
+        </uxap:ObjectPageSection>
+
+
+        <!-- SERVICES -->
+
+        <uxap:ObjectPageSection id="servicesSection" title="Services">
+
+            <uxap:subSections>
+
+                <uxap:ObjectPageSubSection>
+
+                    <uxap:blocks>
+
+                       <HBox class="section" justifyContent="Center">
+                    <VBox class="serviceContainer">
+
+                     <Title text="Our Services :" class="servicesTitle"/>
+
+                        <HBox class="serviceCard">
+                            <Image src="https://images.unsplash.com/photo-1519389950473-47ba0277781c" class="serviceImg"/>
+                            <VBox class="serviceContent">
+                                <Title text="Technology" class="serviceTitle"/>
+                                <Text text="★★★★★" class="rating"/>
+                                <Text text="We empower our customers with the technology expertise needed to build creative business solutions, streamline processes, and drive growth in the digital age with data-driven insights." class="serviceDesc"/>
+                            </VBox>
+                        </HBox>
+
+                        <HBox class="serviceCard">
+                            <Image src="https://images.unsplash.com/photo-1526378722484-bd91ca387e72" class="serviceImg"/>
+                            <VBox class="serviceContent">
+                                <Title text="Innovation" class="serviceTitle"/>
+                                <Text text="★★★★★" class="rating"/>
+                                <Text text="We understand that innovation is the catalyst for growth and success and ensure you gain a competitive edge with compelling solutions that resonate with your audience." class="serviceDesc"/>
+                            </VBox>
+                        </HBox>
+
+                        <HBox class="serviceCard">
+                            <Image src="https://images.unsplash.com/photo-1551434678-e076c223a692" class="serviceImg"/>
+                            <VBox class="serviceContent">
+                                <Title text="Consulting" class="serviceTitle"/>
+                                <Text text="★★★★★" class="rating"/>
+                                <Text text="We provide expert guidance for delivering internet-based projects on time and within budget, creating a clear roadmap for business transformation." class="serviceDesc"/>
+                            </VBox>
+                        </HBox>
+
+                        
+
+                    </VBox>
+                </HBox>
+
+                    </uxap:blocks>
+
+                </uxap:ObjectPageSubSection>
+
+            </uxap:subSections>
+
+        </uxap:ObjectPageSection>
+        
+        <!-- PRODUCTS -->
+
+        <uxap:ObjectPageSection id="productsSection" title="Products">
+
+            <uxap:subSections>
+
+                <uxap:ObjectPageSubSection>
+
+                    <uxap:blocks>
+
+                        
+
+                            <!-- Existing zigzag products -->
+                              <VBox class="zigzagSection">
+
+    <Title text="Products" class="productTitle"/>
+
+    <!-- ROW 1 → IMAGE LEFT -->
+    <HBox class="zigzagRow">
+
+        <!-- IMAGE LEFT -->
+        <VBox class="zigzagImageBox">
+            <Image 
+                src="controller\Images\product-img-1.png" 
+                class="zigzagImage"/>
+        </VBox>
+
+        <!-- TEXT RIGHT -->
+        <VBox class="zigzagTextBox">
+            <Title text="Automation" class="zigzagTitle"/>
+            <Text text="Reducing and controlling rising operational costs • Enhancing productivity by effective utilization of time and capacity • Overcoming siloed approach of operations • Improving efficiency across multi-application landscapes including legacy applications"
+                  class="zigzagText"/>
+        </VBox>
+
+    </HBox>
+
+
+    <!-- CENTER LINE -->
+    <HBox justifyContent="Center">
+        <Text text="—" class="divider"/>
+    </HBox>
+
+
+    <!-- ROW 2 → IMAGE RIGHT -->
+    <HBox class="zigzagRow">
+
+        <!-- TEXT LEFT -->
+        <VBox class="zigzagImageBox">
+            <Image 
+                src="controller\Images\product-img-2.png" 
+                class="zigzagImage"/>
+        </VBox>
+        <VBox class="zigzagTextBox">
+            <Title text="Application Development and Maintenance" class="zigzagTitle"/>
+            <Text text="Leveraging software applications to drive business growth is quickly becoming a game-changer for organizations around the world. From transforming end-user experience, creating new revenue channels, and making business innovation-ready to targeting a wider customer base"
+                  class="zigzagText"/>
+        </VBox>
+
+        <!-- IMAGE RIGHT -->
+        
+
+    </HBox>
+
+
+    <!-- CENTER LINE -->
+    <HBox justifyContent="Center">
+        <Text text="—" class="divider"/>
+    </HBox>
+
+    
+
+     <!-- ROW 3 → IMAGE LEFT -->
+    <HBox class="zigzagRow">
+
+        <!-- IMAGE LEFT -->
+        <VBox class="zigzagImageBox">
+            <Image 
+                src="controller\Images\product-img-3.png" 
+                class="zigzagImage"/>
+        </VBox>
+
+        <!-- TEXT RIGHT -->
+        <VBox class="zigzagTextBox">
+            <Title text="Enterprise Resource Planning (ERP) solutions" class="zigzagTitle"/>
+            <Text text="Global enterprises are striving to stay relevant in their industry by investing in new digital technologies. But without a flexible and scalable Enterprise Resource Planning (ERP) solutions at the foundation they are unlikely to succeed. ERP provides operational efficiency, improved productivity and happy customers."
+                  class="zigzagText"/>
+        </VBox>
+
+    </HBox>
+
+
+
+</VBox>
+
+                    </uxap:blocks>
+
+                </uxap:ObjectPageSubSection>
+
+            </uxap:subSections>
+
+        </uxap:ObjectPageSection>
+
+        <!-- =====================================================
+     LOCATION SECTION
+===================================================== -->
+
+<uxap:ObjectPageSection
+    id="locationSection"
+    title="Location">
+
+    <uxap:subSections>
+
+        <uxap:ObjectPageSubSection>
+
+            <uxap:blocks>
+
+                <!-- FULL SECTION -->
+                <VBox class="fullPage">
+
+                <!-- CENTER CARD -->
+                <HBox class="cardContainer" justifyContent="SpaceBetween">
+
+                    <!-- LEFT SECTION -->
+                    <VBox class="leftSection" alignItems="Center">
+
+                        <!-- LOGO -->
+                        <Image
+                            src="controller\Images\image.png"
+                            width="130px"
+                            class="logo"/>
+
+                        <!-- TEXT CONTENT -->
+                        <VBox class="textBlock" alignItems="Center">
+
+                            <Text text="Metro Highway Apartment" class="title"/>
+                            <Text text="303, 3rd Floor, Bhubaneswar" class="subtitle"/>
+
+                            <Text text="📞 +91 6371344030" class="contact"/>
+                            <Text text="✉ business@badgebytes.com" class="contact"/>
+
+                        </VBox>
+
+                        <!-- SOCIAL -->
+                 <HBox class="socialIcons" justifyContent="Center">
+
+                    <!-- EMAIL -->
+                    <Image 
+                        src="https://cdn-icons-png.flaticon.com/512/732/732200.png"
+                        width="28px"
+                        press="onEmailPress"
+                        class="socialImg"/>
+
+                    <!-- INSTAGRAM -->
+                    <!-- <Image 
+                        src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png"
+                        width="28px"
+                        press="onInstagramPress"
+                        class="socialImg"/> -->
+
+                    <!-- LINKEDIN -->
+                    <Image 
+                        src="https://cdn-icons-png.flaticon.com/512/3536/3536505.png"
+                        width="28px"
+                        press="onLinkedInPress"
+                        class="socialImg"/>
+
+                    <!-- GITHUB -->
+                    <!-- <Image 
+                        src="https://cdn-icons-png.flaticon.com/512/733/733553.png"
+                        width="28px"
+                        press="onGithubPress"
+                        class="socialImg"/> -->
+
+                </HBox>
+
+                    </VBox>
+
+                    <!-- RIGHT SECTION (MAP) -->
+                    <VBox class="rightSection">
+                        <core:HTML
+                            content="&lt;iframe
+                                src='https://www.google.com/maps?q=Metro+Highway+Apartment+Bhubaneswar&amp;z=16&amp;output=embed'
+                                allowfullscreen&gt;&lt;/iframe&gt;" />
+                         <HBox justifyContent="Center" width="100%">
+<!-- 
+                        <Button
+                            icon="sap-icon://nav-back"
+                            press="onBackToMainPress"
+                            class="backBtn"/> -->
+
+                    </HBox>        
+                    </VBox>
+
+                </HBox>
+
+            </VBox>
+
+            </uxap:blocks>
+
+        </uxap:ObjectPageSubSection>
+
+    </uxap:subSections>
+
+</uxap:ObjectPageSection>
+
+
+        <!-- =====================================================
+     CONTACT SECTION
+===================================================== -->
+
+<uxap:ObjectPageSection
+    id="contactUsSection"
+    title="Contact">
+
+    <uxap:subSections>
+
+        <uxap:ObjectPageSubSection>
+
+            <uxap:blocks>
+
+               <VBox class="contactPage" alignItems="Center">
+
+    <!-- Logo -->
+    <Image
+        src="controller/Images/image.png"
+        width="110px"
+        class="contactLogo"/>
+
+    <!-- Heading -->
+    <Title
+        text="Get in Touch"
+        class="contactTitle"/>
+
+    <Text
+        text="Have a project or idea? We'd love to hear from you."
+        class="contactSubtitle"/>
+
+    <!-- FORM -->
+    <VBox class="contactForm">
+
+        <Input
+            width="100%"
+            placeholder="Your Name"
+            value="{contactModel>/contactData/name}"/>
+
+        <Input
+            width="100%"
+            placeholder="Email Address"
+            value="{contactModel>/contactData/email}"/>
+
+        <Input
+            width="100%"
+            placeholder="Phone Number"
+            value="{contactModel>/contactData/phone}"/>
+
+        <Input
+            width="100%"
+            placeholder="Subject"
+            value="{contactModel>/contactData/subject}"/>
+
+        <TextArea
+            width="100%"
+            rows="6"
+            placeholder="Write your message..."
+            value="{contactModel>/contactData/message}"/>
+
+        <Button
+            text="Send Message"
+            type="Emphasized"
+            width="100%"
+            class="sendBtn"
+            press="onSendMessage"/>
+
+    </VBox>
+
+    <!-- Contact Info -->
+    <HBox class="contactInfo">
+
+        <Text text="📍 Bhubaneswar"/>
+        <Text text="📞 +91 9340323093"/>
+        <Text text="✉ business@badgebytes.com"/>
+
+    </HBox>
+
+    <!-- Social -->
+    <HBox class="socialIcons">
+
+        <Image
+            src="https://cdn-icons-png.flaticon.com/512/732/732200.png"
+            width="28px"
+            press="onEmailPress"/>
+
+        <Image
+            src="https://cdn-icons-png.flaticon.com/512/3536/3536505.png"
+            width="28px"
+            press="onLinkedInPress"/>
+
+    </HBox>
+
+</VBox>
+
+
+            </uxap:blocks>
+
+        </uxap:ObjectPageSubSection>
+
+    </uxap:subSections>
+
+</uxap:ObjectPageSection>
+    <!-- <uxap:ObjectPageSection
+    id="gallerySection"
+    title="Gallery">
+
+    <uxap:subSections>
+
+        <uxap:ObjectPageSubSection>
+
+            <uxap:blocks>
+
+                <VBox
+                    class="galleryContainer"
+                    alignItems="Center"> -->
+
+                    <!-- HEADER -->
+                    <!-- <Title
+                        text="Our SAP Expertise"
+                        class="galleryTitle"/>
+
+                    <Text
+                        text="At Badgebytes, we specialize in delivering intelligent SAP solutions that drive innovation and business transformation."
+                        class="gallerySubText"
+                        textAlign="Center"/> -->
+
+                    <!-- IMAGE GRID -->
+                    <!-- <l:Grid
+                        defaultSpan="L4 M6 S12"
+                        hSpacing="2"
+                        vSpacing="2"
+                        class="galleryGrid"> -->
+
+                        <!-- CARD 1 -->
+                        <!-- <VBox class="galleryCard">
+
+                            <Image
+                                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71"
+                                class="galleryImg"/>
+
+                            <Title
+                                text="SAP BTP Solutions"
+                                class="galleryCardTitle"/>
+
+                            <Text
+                                text="Building scalable cloud-based solutions using SAP BTP."
+                                class="galleryCardText"/>
+
+                        </VBox> -->
+
+                        <!-- CARD 2 -->
+                        <!-- <VBox class="galleryCard">
+
+                            <Image
+                                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f"
+                                class="galleryImg"/>
+
+                            <Title
+                                text="Fiori Applications"
+                                class="galleryCardTitle"/>
+
+                            <Text
+                                text="Creating responsive SAP Fiori apps."
+                                class="galleryCardText"/>
+
+                        </VBox> -->
+
+                        <!-- CARD 3 -->
+                        <!-- <VBox class="galleryCard">
+
+                            <Image
+                                src="https://images.unsplash.com/photo-1519389950473-47ba0277781c"
+                                class="galleryImg"/>
+
+                            <Title
+                                text="SAP Integration"
+                                class="galleryCardTitle"/>
+
+                            <Text
+                                text="Seamless integration across systems."
+                                class="galleryCardText"/>
+
+                        </VBox> -->
+
+                        <!-- CARD 4 -->
+                        <!-- <VBox class="galleryCard">
+
+                            <Image
+                                src="https://images.unsplash.com/photo-1551434678-e076c223a692"
+                                class="galleryImg"/>
+
+                            <Title
+                                text="Analytics &amp; AI"
+                                class="galleryCardTitle"/>
+
+                            <Text
+                                text="Insights using SAP Analytics Cloud."
+                                class="galleryCardText"/>
+
+                        </VBox> -->
+
+                        <!-- CARD 5 -->
+                        <!-- <VBox class="galleryCard">
+
+                            <Image
+                                src="https://images.unsplash.com/photo-1526378722484-bd91ca387e72"
+                                class="galleryImg"/>
+
+                            <Title
+                                text="Cloud Migration"
+                                class="galleryCardTitle"/>
+
+                            <Text
+                                text="Modernizing enterprise infrastructure securely."
+                                class="galleryCardText"/>
+
+                        </VBox> -->
+
+                        <!-- CARD 6 -->
+                        <!-- <VBox class="galleryCard">
+
+                            <Image
+                                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085"
+                                class="galleryImg"/>
+
+                            <Title
+                                text="Enterprise Automation"
+                                class="galleryCardTitle"/>
+
+                            <Text
+                                text="Automating workflows and business operations."
+                                class="galleryCardText"/>
+
+                        </VBox>
+
+                    </l:Grid>
+
+                </VBox>
+
+            </uxap:blocks>
+
+        </uxap:ObjectPageSubSection>
+
+    </uxap:subSections>
+
+</uxap:ObjectPageSection> -->
+
+
+        <!-- FOOTER -->
+
+        <uxap:ObjectPageSection id="aboutSection" title="About">
+
+            <uxap:subSections>
+
+                <uxap:ObjectPageSubSection>
+
+                    <uxap:blocks>
+
+                        <VBox class="footerContainer">
+
+                            <!-- Existing footer -->
+                                  <VBox class="footerContainer">
+
+    <!-- ═══════════════════════════════ TOP NAVIGATION BAR ═══════════════════════════════ -->
+    <HBox
+        justifyContent="SpaceBetween"
+        alignItems="Center"
+        class="footerTop">
+
+        <!-- BRAND NAME -->
+        <Text text="Badgebytes" class="footerBrand"/>
+
+    </HBox>
+
+    <!-- ═══════════════════════════════ HORIZONTAL DIVIDER ═══════════════════════════════ -->
+    <HBox class="footerDivider"/>
+
+    <!-- ═══════════════════════════════ MAIN CONTENT (Address | About) ═══════════════════════════════ -->
+    <HBox
+        justifyContent="SpaceBetween"
+        alignItems="Start"
+        class="footerContent">
+
+        <!-- ─── LEFT COLUMN : ADDRESS ─── -->
+        <VBox class="footerColumn">
+            <Title text="Address" level="H3" class="footerHeading"/>
+            <Text text="House No - 303, Metro Highway, Pahala."
+                  wrapping="true"
+                  class="footerText"/>
+            <Text text="Bhubaneswar, Odisha"
+                  wrapping="true"
+                  class="footerText"/>
+            <Text text="PIN : 752101"
+                   wrapping="true"
+                  class="footerText"/>     
+        </VBox>
+
+        <!-- ─── RIGHT COLUMN : ABOUT US ─── -->
+        <VBox class="footerColumn aboutColumn">
+            <Title text="About us" level="H3" class="footerHeading"/>
+            <Text wrapping="true"
+                  class="footerAboutText"
+                  text="Badgebytes is a privately held company, a team of ingenious and versatile
+                        software professionals. Our always-on learning agenda drives their continuous
+                        improvement through building and transferring digital skills, expertise, and
+                        ideas from our innovation ecosystem. Badgebytes is experienced in managing
+                        the systems and workings of global enterprises, we expertly steer our clients
+                        through their digital journey. We provide a wide range of services including
+                        Software Application development, SAP web solutions, Web design, Web
+                        development, Mobile Application development, Web hosting, Software Consulting,
+                        and Internet Marketing Services across the country."/>
+        </VBox>
+
+    </HBox>
+
+</VBox>
+
+                        </VBox>
+
+                    </uxap:blocks>
+
+                </uxap:ObjectPageSubSection>
+
+            </uxap:subSections>
+
+        </uxap:ObjectPageSection>
+
+    </uxap:sections>
+
+</uxap:ObjectPageLayout>
+
+</mvc:View>

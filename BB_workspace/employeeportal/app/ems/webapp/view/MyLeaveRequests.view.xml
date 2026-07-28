@@ -1,0 +1,246 @@
+<mvc:View
+    controllerName="com.bb.ems.controller.MyLeaveRequests"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <VBox class="sapUiMediumMargin">
+
+        <!-- KPI Tiles -->
+
+        <HBox
+            width="100%"
+            justifyContent="SpaceBetween"
+            class="sapUiMediumMarginBottom">
+
+            <!-- Total Leave -->
+
+            <VBox width="32%">
+
+                <GenericTile
+                    width="100%"
+                    class="rectTile">
+
+                    <tileContent>
+
+                        <TileContent>
+
+                            <content>
+
+                                <VBox
+                                    width="100%"
+    height="100%"
+    alignItems="Center"
+    justifyContent="Center"
+    class="kpiCenterBox">
+
+                                    <Title text="24" class="kpiNumber"/>
+
+                                    <Text text="Total Leave" class="kpiText"/>
+
+                                </VBox>
+
+                            </content>
+
+                        </TileContent>
+
+                    </tileContent>
+
+                </GenericTile>
+
+            </VBox>
+
+            <!-- My Leave -->
+
+            <VBox width="32%">
+
+                <GenericTile
+                    width="100%"
+                    class="rectTile">
+
+                    <tileContent>
+
+                        <TileContent>
+
+                            <content>
+
+                                <VBox
+                                    width="100%"
+    height="100%"
+    alignItems="Center"
+    justifyContent="Center"
+    class="kpiCenterBox">
+
+                                    <Title text="10" class="kpiNumber"/>
+
+                                    <Text text="My Leave" class="kpiText"/>
+
+                                </VBox>
+
+                            </content>
+
+                        </TileContent>
+
+                    </tileContent>
+
+                </GenericTile>
+
+            </VBox>
+
+            <!-- Remaining Leave -->
+
+            <VBox width="32%">
+
+                <GenericTile
+                    width="100%"
+                    class="rectTile">
+
+                    <tileContent>
+
+                        <TileContent>
+
+                            <content>
+
+                                <VBox
+                                   width="100%"
+    height="100%"
+    alignItems="Center"
+    justifyContent="Center"
+    class="kpiCenterBox">
+
+                                    <Title text="14" class="kpiNumber"/>
+
+                                    <Text text="Remaining Leave" class="kpiText"/>
+
+                                </VBox>
+
+                            </content>
+
+                        </TileContent>
+
+                    </tileContent>
+
+                </GenericTile>
+
+            </VBox>
+
+        </HBox>
+
+        <!-- Filters -->
+
+        <HBox
+            justifyContent="End"
+            class="sapUiSmallMarginBottom">
+
+            <Select
+                id="statusFilter"
+                width="150px">
+
+                <items>
+                    <core:Item key="all" text="All Status"/>
+                    <core:Item key="Approved" text="Approved"/>
+                    <core:Item key="Pending" text="Pending"/>
+                    <core:Item key="Rejected" text="Rejected"/>
+                </items>
+
+            </Select>
+
+            <Select
+                width="180px"
+                class="sapUiTinyMarginBegin">
+
+                <items>
+                    <core:Item key="all" text="All Leave Type"/>
+                </items>
+
+            </Select>
+
+            <Button
+                text="Filter"
+                type="Emphasized"
+                press="onFilterPress"
+                class="sapUiTinyMarginBegin"/>
+
+        </HBox>
+
+        <!-- Table -->
+
+        <Table
+            id="leaveTable"
+            growing="true"
+            growingScrollToLoad="true"
+            items="{/LeaveRequests}">
+
+            <columns>
+
+                <Column>
+                    <Text text="Leave Type"/>
+                </Column>
+
+                <Column>
+                    <Text text="From Date"/>
+                </Column>
+
+                <Column>
+                    <Text text="To Date"/>
+                </Column>
+
+                <Column>
+                    <Text text="Days"/>
+                </Column>
+
+                <Column>
+                    <Text text="Reason"/>
+                </Column>
+
+                <Column>
+                    <Text text="Status"/>
+                </Column>
+
+            </columns>
+
+            <items>
+
+               <ColumnListItem>
+    <cells>
+
+        <Text text="{leaveType}"/>
+
+        <Text text="{fromDate}"/>
+
+        <Text text="{toDate}"/>
+
+        <Text text="{numberOfDays}"/>
+
+        <Text text="{reason}"/>
+
+        <ObjectStatus
+            text="{status}"
+            state="{
+                path:'status',
+                formatter:'.formatStatusState'
+            }"/>
+
+    </cells>
+</ColumnListItem>
+            </items>
+
+        </Table>
+
+        <HBox
+            justifyContent="End"
+            width="100%"
+            class="sapUiMediumMarginTop">
+
+            <Button
+                text="Back"
+                icon="sap-icon://nav-back"
+                type="Transparent"
+                press="onBackToDashboard"/>
+
+        </HBox>
+
+    </VBox>
+
+</mvc:View>

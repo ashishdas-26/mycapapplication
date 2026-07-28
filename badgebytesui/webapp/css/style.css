@@ -1,0 +1,1778 @@
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+/* OBJECT PAGE HEADER FIX */
+.sapUxAPObjectPageHeader,
+.sapUxAPObjectPageHeaderContent,
+.sapUxAPObjectPageContainer {
+
+    background: transparent !important;
+
+    border: none !important;
+}
+
+/* REMOVE DEFAULT SAP HEADER */
+.sapUxAPObjectPageHeaderTitle {
+
+    box-shadow: none !important;
+
+    border: none !important;
+
+    background: transparent !important;
+}
+
+/* SNAPPED HEADER */
+.snappedHeader {
+
+    height: 70px !important;
+
+    background: rgba(2,6,23,0.92) !important;
+
+    backdrop-filter: blur(16px);
+}
+
+html,
+body,
+.sapUiBody {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: #0b1120;
+    color: white;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+/* HIDE ONLY THE BIG SECTION TITLE */
+.sapUxAPObjectPageSectionHeader {
+
+    display: none !important;
+}
+
+/* Remove SAPUI5 default backgrounds */
+.sapMPage,
+.sapMPage > section,
+.sapUiGlobalBackgroundColor,
+.sapUiBaseBG,
+.sapMShell,
+.sapMShellCentralBox {
+    background: transparent !important;
+}
+
+.sapMPage,
+.sapMPage > section,
+.sapMPageEnableScrolling {
+    overflow-x: hidden !important;
+    padding: 0 !important;
+
+    margin: 0 !important;
+}
+
+/* Main Layout */
+.mainContainer {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.header {
+
+    height: 85px;
+
+    padding: 0 70px;
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    z-index: 9999;
+
+    background: rgba(10,15,30,0.72);
+
+    backdrop-filter: blur(14px);
+
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+
+    display: flex;
+    align-items: center;
+
+    transition: all 0.3s ease;
+}
+
+/* NAVBAR */
+.navBar {
+    gap: 14px;
+    align-items: center;
+}
+
+/* NAV BUTTONS */
+.navItem .sapMBtnInner {
+
+    background: transparent !important;
+
+    border: none !important;
+
+    color: #ffffff !important;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    border-radius: 10px;
+
+    padding: 0 16px;
+
+    transition: all 0.3s ease;
+}
+
+/* HOVER */
+.navItem:hover .sapMBtnInner {
+
+    background: rgba(255,255,255,0.08) !important;
+
+    color: #60a5fa !important;
+
+    transform: translateY(-2px);
+}
+
+/* LOGO */
+.logoImg {
+    height: 100px;
+    /* object-fit: contain; */
+}
+
+
+/* =========================================================
+   HERO SECTION
+========================================================= */
+
+.heroSection {
+
+  width: 100%;
+
+    min-height: 100vh;
+
+    margin: 0;
+    padding: 0 40px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(5, 37, 73, 0.92),
+            rgba(10, 110, 209, 0.82)
+        ),
+        url("https://images.openai.com/static-rsc-4/Z3tRZm-b8ekAnKLsFcTS-5_eQoxzlNWx53gNT-aM6byhdulhs2oQHvktNrTk3phnP0kdL3bD2_1jFRNTQvW_Mf6FbS3Jc_8LA9p4sb0VeKT4GkQmS-fu-GSuqiL6rUNmz73m1dNn6vx0mYU4vBsphKxnksmdEDsABThUWymtKetYErAPoljwZgZEJg2_FFGG?purpose=inline");
+
+    background-size: cover;
+    background-position: center;
+
+    color: white;;
+     background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    box-sizing: border-box;
+}
+
+/* BIG TITLE */
+.heroTitle {
+
+    font-size: 64px !important;
+    font-weight: 800 !important;
+    color: white !important;
+
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+/* SUBTEXT */
+.heroSub {
+
+    font-size: 20px;
+    color: rgba(255,255,255,0.92);
+
+    max-width: 760px;
+    line-height: 1.9;
+}
+
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+/* FULL SECTION BACKGROUND */
+.sectionWrapper {
+    width: 100%;
+    padding: 100px 0;
+    background: linear-gradient(135deg, #eef2f6, #ffffff);
+    display: flex;
+    justify-content: center !important;
+}
+
+/* INNER CONTENT WIDTH (LIKE GRID CENTERED) */
+.sectionContent {
+    width: 65%;
+    max-width: 1100px;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+/* TITLE STYLE (SERIF + ITALIC + SPACING) */
+.sectionTitle {
+    font-family: "Times New Roman", serif !important;
+    font-size: 42px !important;
+    font-style: italic;
+    font-weight: 500 !important;
+    color: #2c3e50;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+/* FIRST PARAGRAPH */
+.sectionSubText {
+    display: block;
+    font-size: 20px;
+    color: #2c3e50;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* SECOND PARAGRAPH (ITALIC + SLIGHTLY DARKER) */
+.sectionDesc {
+    display: block;
+    font-size: 18px;
+    line-height: 1.9;
+    font-style: italic;
+    color: #1f2d3d;
+    font-family: "Segoe UI", sans-serif;
+}
+
+
+/* =========================================================
+   CAROUSEL
+========================================================= */
+
+.customCarousel {
+
+    border-radius: 30px;
+
+    overflow: hidden;
+
+    margin-top: 60px;
+}
+
+/* Remove SAP default padding */
+.customCarousel .sapMCrslItem {
+    padding: 0 !important;
+}
+
+/* SLIDES */
+.slide {
+
+    height: 500px;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    /* IMPORTANT FOR PERFECT IMAGE FIT */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* OVERLAY */
+.overlay {
+
+    width: 100%;
+    height: 100%;
+    padding-left: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0); /* dark layer like image */
+}
+
+/* TITLE */
+.carouselTitle {
+
+    font-family: "Times New Roman", serif !important;
+    font-size: 48px !important;
+    font-weight: 500 !important;
+    color: #191717;
+    margin-bottom: 20px;
+}
+
+/* TEXT */
+.carouselText {
+    max-width: 700px;
+    font-size: 24px;
+    color: #1d1a1a;
+    line-height: 1.8;
+    font-family: "sans-serif";
+}
+
+/* BACKGROUND IMAGES */
+.slide1 {
+    background-image: url("https://img.freepik.com/free-vector/business-rocket-growth-arrow-background-with-success-graph_1017-61094.jpg?semt=ais_hybrid&w=740&q=80");
+}
+
+.slide2 {
+    background-image: url("https://png.pngtree.com/background/20210714/original/pngtree-white-technology-background-clean-style-picture-image_1209726.jpg");
+}
+
+.slide3 {
+    background-image: url("https://images.openai.com/static-rsc-4/ix5b1Tp0-kHkxLtW78vJwDz7WDLY2BPbgFkjvQ9JUI93nMQ1lrN44MsNTPCrdf5kFg1iKlbRc5DUpzJV8yQdkQkMlY1_BF2oMGFJUPtLrfR2eZTN_bxnO9BioPSJ1ay-94XdLscE2XgH0nPoJSXZKHBDP-aPBFUuwHxeaDJ4TjIYAd5TpZVXWiHPgD0mHkCK?purpose=inline");
+}
+
+
+.slide4 {
+    background-image: url("https://images.openai.com/static-rsc-4/Ehql4A1glHAfXgB3vBfY-p8jrO7wZ_IsKNv7cJ-3oeHR4qDhbynP5EXiDog9Uq9lcSLjMfGLySLBuTFca8eWP5vTplLxCfJnJCTqwUSmQXYeFVDYjZPrSOhHgLfXwoBhbYKgsYXMlweaLSRfzksrV9i3Nd5ttJursnkVBJpTsZqBW_2yth7y0o33_Qlg1Elr?purpose=fullsize");
+}
+
+
+.slide5 {
+    background-image: url("https://images.openai.com/static-rsc-4/Kv2-HI8bXcFpDu5ftR0qCCnKLcE6-v31DR9hmqhHCZgj3fY7cDFQmMEmgXD0qaWEuUdI9nepTI85KGNd-bd8l8hO0dBvGSDVpDtjAqPW6hDs4ClqjC3IebbWvgFldhDYXfrkFrnu8iULJ8Q0s1DjpPl4leM66B5GkqRR38KEGhK5JK61A05JgEomiUkBNPNm?purpose=fullsize");
+}
+
+
+/* =========================================================
+   SERVICES
+========================================================= */
+
+.section {
+    padding: 110px 25px;
+    background: #f8fafc;
+}
+
+.serviceContainer {
+    width: 100%;
+    max-width: 1150px;
+    gap: 40px;
+}
+
+/* TITLE */
+.servicesTitle {
+    font-family: "sans-serif" !important;
+    font-size: 42px !important;
+    text-align: center;
+    margin-bottom: 10px;
+    color: black !important;
+}
+
+/* CARD */
+.serviceCard {
+    background: #ffffff;
+
+    padding: 35px;
+
+    border-radius: 24px;
+
+    gap: 35px;
+
+    border: 1px solid #e2e8f0;
+
+    box-shadow: 0 10px 30px rgba(15,23,42,0.05);
+
+    transition: all 0.35s ease;
+}
+
+.serviceCard:hover {
+    transform: translateY(-8px);
+
+    box-shadow: 0 18px 45px rgba(15,23,42,0.12);
+}
+
+/* IMAGE */
+.serviceImg {
+    width: 190px;
+    height: 190px;
+
+    object-fit: cover;
+
+    border-radius: 20px;
+}
+
+/* CONTENT */
+.serviceContent {
+    flex: 1;
+}
+
+/* TITLE */
+.serviceTitle {
+    font-size: 32px !important;
+    font-weight: 700 !important;
+    color: #0f172a;
+}
+
+/* RATING */
+.rating {
+    color: #f59e0b;
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+/* DESC */
+.serviceDesc {
+    font-size: 16px;
+    line-height: 2;
+    color: #475569;
+}
+
+
+/* =========================================================
+   PRODUCTS
+========================================================= */
+
+.productTitle {
+    text-align: center;
+
+    font-size: 52px !important;
+    font-weight: 800 !important;
+
+    color: #0f172a;
+
+    margin-bottom: 100px;
+}
+
+.zigzagSection {
+    background: #f5f5f5;
+    padding: 80px 60px;
+}
+
+.zigzagRow {
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 80px;
+}
+
+.zigzagImageBox {
+    width: 40%;
+    display: flex;
+    justify-content: center;
+}
+
+.zigzagImage {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.zigzagTextBox {
+    width: 55%;
+}
+
+.zigzagTitle {
+    font-family: "sans-serif" !important;
+    font-size: 32px !important;
+    margin-bottom: 20px;
+    color: #0f172a;
+}
+
+.zigzagText {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #4a4a4a;
+}
+
+.divider {
+    font-size: 40px;
+    color: #555;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+.footerTop {
+    margin-bottom: 25px;
+}
+
+/* NAV LINKS */
+.footerNav {
+    gap: 40px;
+}
+
+.footerNavItem {
+    font-size: 16px;
+    color: #5a5a5a !important;
+    text-decoration: none;
+    font-weight: 400;
+}
+
+.footerNavItem:hover {
+    color: #000 !important;
+}
+
+/* BRAND NAME */
+.footerBrand {
+    font-family: "sans-serif" !important;
+    font-size: 28px;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+ /* =========================
+   MAIN CONTENT AREA
+========================= */
+.footerContent {
+    gap: 120px;
+}
+
+/* COLUMNS */
+.footerColumn {
+    width: 45%;
+
+}
+
+/* =========================
+   HEADINGS
+========================= */
+.footerHeading {
+    font-family: "sans-serif" !important;
+    font-size: 32px !important;
+    font-weight: 500;
+    color: #2c2c2c;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   ADDRESS TEXT
+========================= */
+.footerText {
+    font-size: 17px;
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 5px;
+}
+
+/* EMAIL LINK */
+.footerEmail {
+    font-size: 17px;
+    color: #000 !important;
+    text-decoration: underline;
+    margin-top: 15px;
+    display: inline-block;
+}
+
+/* =========================
+   ABOUT TEXT
+========================= */
+.footerAboutText {
+    font-size: 17px;
+    color: #555;
+    line-height: 1.9;
+    max-width: 520px;
+}
+
+
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+.serviceCard,
+.zigzagRow,
+.sectionWrapper {
+
+    animation: fadeUp 1s ease;
+}
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   MOBILE RESPONSIVE
+========================================================= */
+
+/* =========================================================
+   FIXED TOP NAVBAR
+========================================================= */
+
+.topNavbar {
+
+position: fixed;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    z-index: 999;
+
+    padding: 14px 40px;
+
+    background: white;
+
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+
+    box-sizing: border-box;
+}
+
+
+/* LOGO AREA */
+.logoArea {
+
+    display: flex;
+
+    align-items: center;
+    padding-left: 80px;
+}
+
+
+/* LOGO */
+.logoImg {
+
+    height: 52px;
+
+    width: auto;
+
+    object-fit: contain;
+}
+
+
+/* MENU */
+.navMenu {
+
+    gap: 10px;
+
+    /* display: flex;
+
+    align-items: center; */
+}
+/* MOBILE BUTTON HIDDEN IN DESKTOP */
+.mobileMenuBtn {
+    display: none !important;
+}
+
+
+
+/* BUTTON */
+.navBtn .sapMBtnInner {
+
+    background: transparent !important;
+
+    border: none !important;
+
+    color: #0f172a !important;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    border-radius: 10px;
+
+    padding: 0 16px;
+
+    height: 42px;
+
+    transition: all 0.3s ease;
+}
+
+
+/* BUTTON TEXT */
+.navBtn .sapMBtnContent {
+
+    color: #0f172a !important;
+}
+
+
+/* HOVER */
+.navBtn:hover .sapMBtnInner {
+
+    background: #eff6ff !important;
+
+    color: #2563eb !important;
+
+    transform: translateY(-1px);
+}
+
+
+/* ACTIVE STYLE */
+.navBtn:focus .sapMBtnInner {
+
+    background: #dbeafe !important;
+}
+
+
+/* HERO SECTION TOP GAP */
+.heroSection {
+
+    margin-top: 82px;
+}
+
+
+
+/* =========================================================
+   GALLERY SECTION
+========================================================= */
+
+.galleryContainer {
+
+    padding: 120px 80px;
+
+    background: #0f172a;
+
+    width: 100%;
+}
+
+/* TITLE */
+.galleryTitle {
+
+    font-size: 58px !important;
+
+    font-weight: 800 !important;
+
+    color: white !important;
+
+    margin-bottom: 20px;
+
+    text-align: center;
+}
+
+/* SUBTEXT */
+.gallerySubText {
+
+    font-size: 18px;
+
+    color: rgba(255,255,255,0.75);
+
+    max-width: 900px;
+
+    line-height: 1.8;
+
+    margin-bottom: 70px;
+
+    text-align: center;
+}
+
+/* GRID */
+.galleryGrid {
+
+    width: 100%;
+}
+
+/* CARD */
+.galleryCard {
+
+    background: rgba(255,255,255,0.04);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    border-radius: 24px;
+
+    overflow: hidden;
+
+    backdrop-filter: blur(10px);
+
+    transition: all 0.4s ease;
+
+    padding-bottom: 20px;
+
+    height: 100%;
+}
+
+/* HOVER */
+.galleryCard:hover {
+
+    transform: translateY(-10px);
+
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+/* IMAGE */
+.galleryImg {
+
+    width: 100%;
+
+    height: 240px;
+
+    object-fit: cover;
+
+    margin-bottom: 20px;
+}
+
+/* CARD TITLE */
+.galleryCardTitle {
+
+    font-size: 24px !important;
+
+    color: white !important;
+
+    padding: 0 20px;
+
+    margin-bottom: 10px;
+}
+
+/* CARD TEXT */
+.galleryCardText {
+
+    color: rgba(255,255,255,0.7);
+
+    line-height: 1.7;
+
+    padding: 0 20px;
+}
+
+/* =========================================================
+   LOCATION SECTION
+========================================================= */
+.fullPage {
+    height: 100vh;
+    background: #ffffff; /* plain white */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+/* REMOVE CARD LOOK */
+.cardContainer {
+    width: 100%;
+    max-width: 1200px;
+
+    background: transparent; /* no container */
+    box-shadow: none;
+    border: none;
+    border-radius: 0;
+
+    padding: 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* LEFT SECTION */
+.leftSection {
+    width: 40%;
+    text-align: center;
+     padding: 0 10px;
+
+    box-sizing: border-box;
+}
+
+.logo {
+    margin-bottom: 20px;
+}
+
+.textBlock {
+    gap: 10px;
+}
+
+.title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #111 !important;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #555 !important;
+    margin-bottom: 20px;
+}
+
+.contact {
+    color: #333 !important;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+/* SOCIAL ICONS */
+.socialIcons {
+    margin-top: 20px;
+    gap: 20px;
+}
+
+.socialImg {
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.socialImg:hover {
+    transform: scale(1.15);
+}
+
+/* RIGHT SIDE MAP */
+.rightSection {
+    width: 55%;
+}
+
+.rightSection iframe {
+    width: 100%;
+    height: 450px;
+
+    border: none;
+    border-radius: 12px;
+}
+
+/* =========================================================
+   CONTACT SECTION
+========================================================= */
+
+/* PAGE */
+.contactPage{
+    width:100%;
+    max-width:850px;
+
+    margin:auto;
+
+    padding-top:70px;
+    padding-bottom:60px;
+}
+
+/* LOGO */
+.contactLogo{
+    margin-bottom:16px;
+}
+
+/* TITLE */
+.contactTitle{
+    font-size:58px;
+    font-weight:700;
+    color:#111;
+}
+
+.contactSubtitle{
+    color:#666;
+    margin-top:10px;
+    margin-bottom:50px;
+}
+
+/* FORM */
+.contactForm{
+    width:72%;
+}
+
+/* INPUT SPACING */
+.contactForm .sapMInputBase,
+.contactForm .sapMTextArea{
+    margin-bottom:18px;
+}
+
+/* INPUT LOOK */
+.contactForm .sapMInputBaseContentWrapper{
+
+    background:#fff !important;
+
+    border:1px solid #e9edf5 !important;
+
+    border-radius:14px !important;
+
+    box-shadow:
+        0 4px 18px rgba(0,0,0,.04);
+
+    height:58px;
+
+    overflow:hidden;
+}
+
+/* REMOVE SAP BORDER */
+.contactForm .sapMInputBaseContentWrapper::before,
+.contactForm .sapMInputBaseContentWrapper::after{
+    display:none !important;
+}
+
+/* INPUT TEXT */
+/* INPUT TEXT FIX */
+.contactForm input{
+    border:none !important;
+
+    background:transparent !important;
+
+    color:#111 !important;
+
+    font-size:15px !important;
+
+    padding-left:18px !important;
+}
+
+/* Placeholder */
+.contactForm input::placeholder{
+    color:#8b96a5 !important;
+}
+
+/* SAPUI5 Input */
+.contactForm .sapMInputBaseInner{
+    color:#111 !important;
+
+    background:transparent !important;
+}
+
+/* TextArea Fix */
+.contactForm .sapMTextAreaInner{
+    color:#111 !important;
+
+    background:#fff !important;
+}
+
+.contactForm .sapMTextAreaInner::placeholder{
+    color:#8b96a5 !important;
+}
+
+/* TEXTAREA */
+.contactForm .sapMTextAreaInner{
+
+    background:#fff !important;
+
+    border:1px solid #e9edf5 !important;
+
+    border-radius:14px !important;
+
+    box-shadow:
+        0 4px 18px rgba(0,0,0,.04);
+
+    min-height:180px !important;
+
+    padding:20px !important;
+
+    resize:none;
+}
+
+/* BUTTON */
+/* BUTTON */
+.sendBtn{
+    width:100%;
+    margin-top:14px;
+}
+
+.sendBtn .sapMBtnInner{
+
+    height:58px !important;
+
+    border:none !important;
+
+    border-radius:14px !important;
+
+    background:
+    linear-gradient(
+        90deg,
+        #0066ff,
+        #0a78ff
+    ) !important;
+
+    display:flex !important;
+
+    align-items:center !important;
+
+    justify-content:center !important;
+
+    padding:0 !important;
+}
+
+/* CENTER TEXT */
+.sendBtn .sapMBtnContent{
+
+    width:100% !important;
+
+    display:flex !important;
+
+    align-items:center !important;
+
+    justify-content:center !important;
+
+    color:white !important;
+
+    font-size:18px !important;
+
+    font-weight:600 !important;
+
+    line-height:58px !important;
+}
+
+/* REMOVE DEFAULT SAP SHIFT */
+.sendBtn .sapMBtnIcon{
+    display:none !important;
+}
+
+/* CONTACT */
+.contactInfo{
+
+    margin-top:40px;
+
+    gap:34px;
+
+    justify-content:center;
+}
+
+.contactInfo .sapMText{
+    color:#666;
+}
+
+/* SOCIAL */
+.socialIcons{
+
+    margin-top:28px;
+
+    gap:20px;
+}
+
+.socialIcons img{
+    transition:.3s;
+}
+
+.socialIcons img:hover{
+    transform:translateY(-6px);
+}
+
+/* REMOVE OBJECT PAGE SIDE SPACE */
+
+.sapUxAPObjectPageWrapper {
+
+    padding: 0 !important;
+
+    margin: 0 !important;
+}
+
+/* REMOVE SECTION CONTAINER SPACE */
+
+.sapUxAPObjectPageSectionContainer {
+
+    padding: 0 !important;
+
+    margin: 0 !important;
+}
+
+/* REMOVE SUBSECTION SPACE */
+
+.sapUxAPBlockContainer {
+
+    padding: 0 !important;
+
+    margin: 0 !important;
+}
+
+/* FULL WIDTH SECTION */
+
+.sapUxAPObjectPageSubSection {
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+}
+
+/* REMOVE WHITE GAP */
+
+.sapUxAPObjectPageContainer {
+
+    padding: 0 !important;
+
+    margin: 0 !important;
+}
+
+/* HERO SECTION FULL WIDTH */
+
+.heroSection {
+
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+}
+
+/* REMOVE DEFAULT CONTENT PADDING */
+
+.sapMPage > section {
+
+    padding: 0 !important;
+}
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+/* =========================================================
+   FINAL NAVBAR FIX
+========================================================= */
+
+/* NAVBAR */
+.topNavbar {
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 82px;
+
+    padding: 0 28px;
+
+    background: #ffffff;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    z-index: 9999;
+
+    box-sizing: border-box;
+
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+/* LOGO AREA */
+.logoArea {
+
+    display: flex;
+    align-items: center;
+
+    height: 90%;
+}
+
+/* LOGO IMAGE */
+.logoImg {
+
+    height: 72px !important;
+    width: auto !important;
+
+    object-fit: contain;
+
+    display: block;
+}
+
+/* MENU */
+.navMenu {
+
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+}
+
+/* NAV BUTTON */
+/* NAV BUTTON */
+.navItem .sapMBtnInner {
+    background: transparent !important;
+    border: none !important;
+    color: #334155 !important;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    border-radius: 2px;
+
+    transition: all 0.3s ease;
+}
+
+/* HOVER */
+.navItem:hover .sapMBtnInner {
+    background: #f1f5f9 !important;
+    color: #2563eb !important;
+    transform: translateY(-1px);
+}
+
+.activeNavItem .sapMBtnInner {
+    color: #2563eb !important;   /* Selected text color */
+    font-weight: bold;
+}
+
+.navBar:hover .activeNavItem:not(:hover) .sapMBtnInner {
+    color: #334155 !important;
+}
+
+/* REMOVE BIG BLUE ACTIVE BORDER */
+.navBtn .sapMBtnInner.sapMBtnActive,
+.navBtn .sapMBtnInner:focus,
+.navBtn .sapMFocusable:focus {
+
+    outline: none !important;
+
+    border: none !important;
+
+    box-shadow: none !important;
+
+    background: #dbeafe !important;
+}
+
+/* MOBILE MENU BUTTON */
+.mobileMenuBtn {
+
+    display: none !important;
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+/* MOBILE MENU */
+.sapMPopover {
+
+    border-radius: 18px !important;
+
+    overflow: hidden !important;
+}
+
+.sapMPopoverCont {
+
+    padding: 12px 0 !important;
+}
+
+/* MENU BUTTONS */
+.sapMPopover .sapMBtn {
+
+    width: 100%;
+}
+
+.sapMPopover .sapMBtnInner {
+
+    background: transparent !important;
+    border: none !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    color: #334155 !important;
+    font-size: 15px;
+    font-weight: 500;
+
+    border-radius: 8px;
+    padding: 0 16px !important;
+    min-width: auto !important;
+}
+.navItem .sapMBtnContent {
+    line-height: normal !important;
+    text-align: left !important;
+    width: 100% !important;
+    justify-content: flex-start !important;
+}
+/* HOVER */
+.sapMPopover .sapMBtnInner:hover {
+
+    background: #f1f5f9 !important;
+}
+/* =========================================================
+   FINAL RESPONSIVE FIX
+========================================================= */
+
+@media screen and (max-width: 768px) {
+
+    html,
+    body,
+    .sapUiBody {
+        width: 100%;
+        overflow-x: hidden !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* REMOVE SAPUI5 SIDE SPACE */
+    .sapMPage,
+    .sapMPage > section,
+    .sapUxAPObjectPageWrapper,
+    .sapUxAPObjectPageContainer,
+    .sapUxAPObjectPageSectionContainer,
+    .sapUxAPBlockContainer,
+    .sapUxAPObjectPageSubSection {
+
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        overflow-x: hidden !important;
+    }
+
+    /* =========================
+       NAVBAR
+    ========================= */
+
+    .topNavbar {
+
+        height: 70px;
+
+        padding: 0 16px;
+
+        width: 100%;
+
+        box-sizing: border-box;
+    }
+
+    .logoArea {
+
+        padding-left: 0 !important;
+    }
+
+    .logoImg {
+
+        height: 52px !important;
+
+        width: auto !important;
+    }
+
+    #desktopMenu {
+
+        display: none !important;
+    }
+
+    .mobileMenuBtn {
+
+        display: flex !important;
+
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* =========================
+       HERO SECTION
+    ========================= */
+
+    .heroSection {
+
+        width: 100% !important;
+
+        min-height: 100vh;
+
+        margin: 0 !important;
+
+        padding: 90px 20px 40px 20px !important;
+
+        box-sizing: border-box;
+
+        background-position: center;
+        background-size: cover;
+
+        text-align: center;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .heroTitle {
+
+        font-size: 34px !important;
+
+        line-height: 1.3;
+
+        word-break: break-word;
+    }
+
+    .heroSub {
+
+        font-size: 15px;
+
+        line-height: 1.7;
+
+        width: 100%;
+    }
+
+    /* =========================
+       COMMON SECTIONS
+    ========================= */
+
+    .sectionWrapper,
+    .section,
+    .galleryContainer,
+    .zigzagSection,
+    .fullPage,
+    .contactPage {
+
+        width: 100% !important;
+
+        padding: 60px 20px !important;
+
+        box-sizing: border-box;
+        padding-left: 18px !important;
+        padding-right: 18px !important;
+    }
+
+    .sectionContent {
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        padding: 0 !important;
+    }
+
+    /* =========================
+       TITLES
+    ========================= */
+
+    .sectionTitle,
+    .servicesTitle,
+    .productTitle,
+    .galleryTitle,
+    .contactTitle {
+
+        font-size: 32px !important;
+
+        line-height: 1.3;
+
+        text-align: center;
+    }
+
+    /* =========================
+       CAROUSEL
+    ========================= */
+
+    .slide {
+
+        height: 420px;
+    }
+
+    .overlay {
+
+        padding: 20px !important;
+    }
+
+    .carouselTitle {
+
+        font-size: 28px !important;
+    }
+
+    .carouselText {
+
+        font-size: 14px;
+
+        line-height: 1.6;
+    }
+
+    /* =========================
+       SERVICES
+    ========================= */
+
+    .serviceCard {
+
+        flex-direction: column;
+
+        padding: 20px;
+
+        gap: 20px;
+    }
+
+    .serviceImg {
+
+        width: 100%;
+
+        height: 220px;
+    }
+
+    .serviceTitle {
+
+        font-size: 24px !important;
+    }
+
+    /* =========================
+       PRODUCTS
+    ========================= */
+
+    .zigzagRow {
+
+        flex-direction: column;
+
+        text-align: center;
+
+        gap: 30px;
+    }
+
+    .zigzagImageBox,
+    .zigzagTextBox {
+
+        width: 100%;
+    }
+
+    .zigzagImage {
+
+        width: 220px;
+
+        height: 220px;
+    }
+
+    .zigzagTitle {
+
+        font-size: 26px !important;
+    }
+
+    .zigzagText {
+
+        font-size: 15px;
+    }
+
+    /* =========================
+       GALLERY
+    ========================= */
+
+    .galleryImg {
+
+        height: 200px;
+    }
+
+    /* =========================
+       LOCATION
+    ========================= */
+
+    .cardContainer {
+
+        flex-direction: column !important;
+
+        width: 100% !important;
+
+        gap: 40px;
+    }
+
+    .leftSection,
+    .rightSection {
+
+        width: 100%;
+    }
+
+    .rightSection iframe {
+
+        height: 300px;
+    }
+
+    /* =========================
+       CONTACT
+    ========================= */
+
+    .contactForm {
+
+        width: 100%;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    .footerContainer {
+
+        width: 100% !important;
+
+        padding: 40px 20px !important;
+
+        box-sizing: border-box;
+    }
+
+    .footerContent {
+
+        display: flex !important;
+
+        flex-direction: column !important;
+
+        gap: 30px !important;
+
+        width: 100%;
+    }
+
+    .footerColumn {
+
+        width: 100% !important;
+
+        text-align: center;
+    }
+
+    .footerHeading {
+
+        font-size: 24px !important;
+
+        margin-bottom: 12px;
+    }
+
+    .footerText,
+    .footerAboutText {
+
+        font-size: 14px !important;
+
+        line-height: 1.8 !important;
+
+        text-align: center;
+    }
+
+    .footerBrand {
+
+        font-size: 22px !important;
+
+        text-align: center;
+    }
+}
+/* REMOVE BLUE FOCUS BORDER */
+.sapMBtn:focus,
+.sapMBtnInner:focus,
+.sapMFocusable:focus,
+.sapMBtnInner.sapMFocusable:focus {
+
+    outline: none !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+/* REMOVE ACTIVE BUTTON BORDER */
+.sapMBtnInner.sapMBtnActive {
+
+    border: none !important;
+
+    box-shadow: none !important;
+
+    background: #f1f5f9 !important;
+}
+.title {
+
+    text-align: center;
+
+    line-height: 1.3;
+}
+
+@media screen and (max-width: 768px) {
+
+    .title {
+
+        font-size: 24px !important;
+
+        white-space: normal;
+    }
+}
+/* REMOVE EXTRA BOTTOM SPACE */
+html,
+body,
+.sapUiBody,
+.sapMPage,
+.sapMPage > section {
+
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* OBJECT PAGE FINAL SPACE FIX */
+.sapUxAPObjectPageContainer,
+.sapUxAPObjectPageWrapper {
+
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* LAST SECTION */
+.footerContainer {
+
+    padding-bottom: 20px !important;
+    margin-bottom: 0 !important;
+}

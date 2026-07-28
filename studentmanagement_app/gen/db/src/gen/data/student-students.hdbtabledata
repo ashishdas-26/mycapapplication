@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "imports": [
+    {
+      "target_table": "STUDENT_STUDENTS",
+      "source_data": {
+        "data_type": "CSV",
+        "file_name": "student-students.csv",
+        "has_header": true,
+        "type_config": {
+          "delimiter": ","
+        }
+      },
+      "import_settings": {
+        "import_columns": [
+          "ID",
+          "NAME",
+          "JOB",
+          "COUNTRY",
+          "PHONENUMBER"
+        ],
+        "include_filter": []
+      },
+      "column_mappings": {
+        "ID": "ID",
+        "NAME": "Name",
+        "JOB": "Job",
+        "COUNTRY": "Country",
+        "PHONENUMBER": "PhoneNumber"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+VIEW HospitalService_Specializations AS SELECT
+  Specializations_0.ID,
+  Specializations_0.specializationName
+FROM hospital_Specializations AS Specializations_0

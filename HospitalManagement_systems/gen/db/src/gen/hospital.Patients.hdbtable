@@ -1,0 +1,8 @@
+COLUMN TABLE hospital_Patients (
+  ID INTEGER NOT NULL,
+  patientName NVARCHAR(5000),
+  age INTEGER,
+  disease NVARCHAR(5000),
+  doctor_ID INTEGER,
+  PRIMARY KEY(ID)
+)

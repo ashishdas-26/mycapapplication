@@ -1,0 +1,4 @@
+username,password,fullName,email,role,isActive
+admin,Admin@123,Administrator,admin@bb.com,Admin,true
+manager,Manager@123,Manager,manager@bb.com,Manager,true
+employee,Employee@123,Employee,employee@bb.com,Employee,true

@@ -1,0 +1,5 @@
+ID,employee_ID,employeeId,employeeName,leaveType,fromDate,toDate,halfDay,numberOfDays,reason,emergencyContact,status,approvedBy,approvedDate,rejectionReason
+11111111-1111-1111-1111-111111111111,<employee-id>,EMP001,John Doe,Casual Leave,2026-06-20,2026-06-22,false,3,Family Function,9876543210,Draft,,,
+22222222-2222-2222-2222-222222222222,<employee-id>,EMP002,Jane Smith,Sick Leave,2026-06-25,2026-06-26,false,2,Fever and Rest Required,9876543211,Approved,Manager1,2026-06-24T10:00:00Z,
+33333333-3333-3333-3333-333333333333,<employee-id>,EMP003,Rahul Kumar,Privilege Leave,2026-07-01,2026-07-05,false,5,Vacation with Family,9876543212,Pending,,,
+44444444-4444-4444-4444-444444444444,<employee-id>,EMP004,Priya Sharma,Medical Leave,2026-07-10,2026-07-10,true,0.5,Doctor Appointment,9876543213,Rejected,,,Insufficient Leave Balance

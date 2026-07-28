@@ -1,0 +1,54 @@
+<mvc:View controllerName="odataproject.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <!-- <Button text="find product" press="onPress"></Button> -->
+    <Table items="{/Products}" id="ProductList" itemPress="onsave" type="Navigation" >
+     <headerToolbar>
+         <Toolbar>
+            <Title text="Product Details"/>
+            <Button text="Refresh" press="Onrefresh"></Button>
+            <ToolbarSpacer/>
+            <SearchField 
+               width="50%" 
+               search=".oProductSearch"/>
+         </Toolbar>
+      </headerToolbar>
+        <columns>
+            <Column ><Text text="ID"></Text></Column>
+            <Column ><Text text="NAME"></Text></Column>
+            <Column ><Text text="Price"></Text></Column>
+            <Column ><Text text="Rating"></Text></Column>
+            <Column ><Text text="Description"></Text></Column>
+            <Column ><Text text="DiscontinuedDate"></Text></Column>
+            <Column ><Text text="ReleaseDate"></Text></Column>
+        </columns>
+        <items>
+            <ColumnListItem navigated="true" type="Active">
+                <Text text="{ID}"/>
+                <Text text="{Name}"/>
+                <!-- <Text text="{Price}"/> -->
+                <Text text="{path: 'Price', formatter: '.formatter.ratings'}" />
+                <!-- <Text text="{Rating}" /> -->
+                <RatingIndicator id="RI_default" maxValue="5" class="sapUiSmallMarginBottom" value="{Rating}" tooltip="Rating Tooltip" />
+                <Text text="{Description}"/>
+                <Text text="{DiscontinuedDate}"/>
+                <Text text="{ReleaseDate}"/>
+            </ColumnListItem>
+        </items>
+    </Table>
+    <Button icon="sap-icon://display-more" text="go to details" press="oNdetails"></Button>
+    <Button text="add" press="onAdd"></Button>
+    <Button text="update" press="onAdd"></Button>
+    <Button text="delete" press="Onremove"></Button>
+    <List
+		items="{/Products}"
+		headerText="Products">
+		<ObjectListItem
+			title="{Description}"
+			type="Active"
+			press="onListItemPress">
+		</ObjectListItem>
+	</List>
+    </Page>
+</mvc:View>

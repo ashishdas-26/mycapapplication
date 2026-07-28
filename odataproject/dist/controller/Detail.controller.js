@@ -1,0 +1,2 @@
+sap.ui.define(["sap/ui/core/mvc/Controller"],t=>{"use strict";return t.extend("odataproject.controller.Detail",{onInit(){const t=this.getOwnerComponent().getRouter();t.getRoute("RouteView2").attachPatternMatched(this.onObjectMatched,this)},onObjectMatched:function(t){var e=t.getParameter("arguments");var n=window.decodeURIComponent(e.sPath);this.byId("empform").bindElement({path:n})}})});
+//# sourceMappingURL=Detail.controller.js.map

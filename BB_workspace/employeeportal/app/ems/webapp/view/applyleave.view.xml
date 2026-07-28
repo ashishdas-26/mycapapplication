@@ -1,0 +1,175 @@
+<mvc:View
+    controllerName="com.bb.ems.controller.applyleave"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:unified="sap.ui.unified">
+
+    <App>
+        <pages>
+            <Page title="Apply Leave">
+
+                <content>
+
+                    <Panel
+                        headerText="Leave Information"
+                        class="sapUiResponsiveMargin">
+
+                        <VBox class="sapUiMediumMargin">
+
+                            <!-- Row 1 -->
+                            <HBox renderType="Bare" justifyContent="SpaceBetween">
+
+                                <VBox width="48%">
+                                    <Label text="Employee ID"/>
+                                    <Input
+                                        id="empId"
+                                        placeholder="Enter Employee ID"/>
+                                </VBox>
+
+                                <VBox width="48%">
+                                    <Label text="Employee Name"/>
+                                    <Input
+                                        id="empName"
+                                        placeholder="Enter Employee Name"/>
+                                </VBox>
+
+                            </HBox>
+
+                            <!-- Row 2 -->
+                            <HBox
+                                renderType="Bare"
+                                justifyContent="SpaceBetween"
+                                class="sapUiSmallMarginTop">
+
+                                <VBox width="31%">
+                                    <Label text="Leave Type"/>
+                                    <Select
+                                        id="leaveType"
+                                        width="100%">
+                                        <items>
+                                            <core:Item key="CL" text="Casual Leave"/>
+                                            <core:Item key="SL" text="Sick Leave"/>
+                                            <core:Item key="PL" text="Privilege Leave"/>
+                                            <core:Item key="ML" text="Medical Leave"/>
+                                        </items>
+                                    </Select>
+                                </VBox>
+
+                                <VBox width="31%">
+                                    <Label text="From Date"/>
+                                    <DatePicker
+                                        id="fromDate"
+                                        width="100%"/>
+                                </VBox>
+
+                                <VBox width="31%">
+                                    <Label text="To Date"/>
+                                    <DatePicker
+                                        id="toDate"
+                                        width="100%"/>
+                                </VBox>
+
+                            </HBox>
+
+                            <!-- Row 3 -->
+                            <HBox
+                                class="sapUiSmallMarginTop"
+                                justifyContent="SpaceBetween">
+
+                                <VBox width="48%">
+                                    <Label text="Number of Days"/>
+                                    <Input
+                                        id="numDays"
+                                        type="Number"/>
+                                </VBox>
+
+                                <VBox width="48%">
+                                    <Label text="Half Day"/>
+                                    <CheckBox
+                                        id="halfDay"
+                                        text="Yes"/>
+                                    <CheckBox
+                                        text="No"/>
+                                </VBox>
+
+                            </HBox>
+
+                            <!-- Row 4 -->
+                            <VBox class="sapUiSmallMarginTop">
+
+                                <Label text="Reason"/>
+
+                                <TextArea
+                                    id="reason"
+                                    rows="4"
+                                    width="100%"
+                                    placeholder="Enter reason"/>
+
+                            </VBox>
+
+                            <!-- Row 5 -->
+                            <HBox
+                                class="sapUiSmallMarginTop"
+                                justifyContent="SpaceBetween">
+
+                                <!-- <VBox width="48%">
+                                    <Label text="Attachment"/>
+                                    <unified:FileUploader
+                                        id="attachment"
+                                        width="100%"
+                                        buttonText="Browse"/>
+                                </VBox> -->
+
+                                <VBox width="48%">
+                                    <Label text="Emergency Contact"/>
+                                    <Input
+                                        id="emergencyContact"
+                                        type="Tel"
+                                        placeholder="Enter Mobile Number"/>
+                                </VBox>
+
+                            </HBox>
+
+                        </VBox>
+
+                    </Panel>
+
+                    <!-- Buttons -->
+                    <OverflowToolbar class="sapUiMediumMargin">
+
+                        <ToolbarSpacer/>
+
+                        <Button
+                            text="Submit"
+                            type="Emphasized"
+                            icon="sap-icon://accept"
+                            press="onSubmit"/>
+
+                        <!-- <Button
+                            text="Save Draft"
+                            type="Default"
+                            icon="sap-icon://save"
+                            press="onSaveDraft"/> -->
+
+                        <Button
+                            text="Reset"
+                            type="Reject"
+                            icon="sap-icon://refresh"
+                            press="onReset"/>
+
+                        <Button
+                            text="Cancel"
+                            icon="sap-icon://decline"
+                            press="onCancel"/>
+
+                    </OverflowToolbar>
+
+                </content>
+
+            </Page>
+        </pages>
+    </App>
+
+</mvc:View>

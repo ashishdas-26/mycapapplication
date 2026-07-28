@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+    <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema Namespace="HospitalService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <Annotation Term="Core.Links">
+        <Collection>
+          <Record>
+            <PropertyValue Property="rel" String="author"/>
+            <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+          </Record>
+        </Collection>
+      </Annotation>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="Hospitals" EntityType="HospitalService.Hospitals">
+          <NavigationPropertyBinding Path="doctors" Target="Doctors"/>
+        </EntitySet>
+        <EntitySet Name="Doctors" EntityType="HospitalService.Doctors">
+          <NavigationPropertyBinding Path="hospital" Target="Hospitals"/>
+          <NavigationPropertyBinding Path="patients" Target="Patients"/>
+          <NavigationPropertyBinding Path="specialization" Target="Specializations"/>
+        </EntitySet>
+        <EntitySet Name="Patients" EntityType="HospitalService.Patients">
+          <NavigationPropertyBinding Path="doctor" Target="Doctors"/>
+        </EntitySet>
+        <EntitySet Name="Specializations" EntityType="HospitalService.Specializations"/>
+      </EntityContainer>
+      <EntityType Name="Hospitals">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="location" Type="Edm.String"/>
+        <NavigationProperty Name="doctors" Type="Collection(HospitalService.Doctors)" Partner="hospital">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+      </EntityType>
+      <EntityType Name="Doctors">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="doctorName" Type="Edm.String"/>
+        <Property Name="experience" Type="Edm.Int32"/>
+        <NavigationProperty Name="hospital" Type="HospitalService.Hospitals" Partner="doctors">
+          <ReferentialConstraint Property="hospital_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="hospital_ID" Type="Edm.Int32"/>
+        <NavigationProperty Name="patients" Type="Collection(HospitalService.Patients)" Partner="doctor">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="specialization" Type="HospitalService.Specializations">
+          <ReferentialConstraint Property="specialization_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="specialization_ID" Type="Edm.Int32"/>
+      </EntityType>
+      <EntityType Name="Patients">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="patientName" Type="Edm.String"/>
+        <Property Name="age" Type="Edm.Int32"/>
+        <Property Name="disease" Type="Edm.String"/>
+        <NavigationProperty Name="doctor" Type="HospitalService.Doctors" Partner="patients">
+          <ReferentialConstraint Property="doctor_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="doctor_ID" Type="Edm.Int32"/>
+      </EntityType>
+      <EntityType Name="Specializations">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="specializationName" Type="Edm.String"/>
+      </EntityType>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

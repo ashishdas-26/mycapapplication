@@ -1,0 +1,362 @@
+{
+  "namespace": "hospital",
+  "definitions": {
+    "hospital.Hospitals": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "location": {
+          "type": "cds.String"
+        },
+        "doctors": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "hospital.Doctors",
+          "on": [
+            {
+              "ref": [
+                "doctors",
+                "hospital"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "hospital.Doctors": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "doctorName": {
+          "type": "cds.String"
+        },
+        "experience": {
+          "type": "cds.Integer"
+        },
+        "hospital": {
+          "type": "cds.Association",
+          "target": "hospital.Hospitals",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "patients": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "hospital.Patients",
+          "on": [
+            {
+              "ref": [
+                "patients",
+                "doctor"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "specialization": {
+          "type": "cds.Association",
+          "target": "hospital.Specializations",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "hospital.Patients": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "patientName": {
+          "type": "cds.String"
+        },
+        "age": {
+          "type": "cds.Integer"
+        },
+        "disease": {
+          "type": "cds.String"
+        },
+        "doctor": {
+          "type": "cds.Association",
+          "target": "hospital.Doctors",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "hospital.Specializations": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "specializationName": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "HospitalService": {
+      "@source": "srv/service.cds",
+      "kind": "service"
+    },
+    "HospitalService.Hospitals": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "hospital.Hospitals"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "location": {
+          "type": "cds.String"
+        },
+        "doctors": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "HospitalService.Doctors",
+          "on": [
+            {
+              "ref": [
+                "doctors",
+                "hospital"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "HospitalService.Doctors": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "hospital.Doctors"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "doctorName": {
+          "type": "cds.String"
+        },
+        "experience": {
+          "type": "cds.Integer"
+        },
+        "hospital": {
+          "type": "cds.Association",
+          "target": "HospitalService.Hospitals",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "patients": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "HospitalService.Patients",
+          "on": [
+            {
+              "ref": [
+                "patients",
+                "doctor"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "specialization": {
+          "type": "cds.Association",
+          "target": "HospitalService.Specializations",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "HospitalService.Patients": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "hospital.Patients"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "patientName": {
+          "type": "cds.String"
+        },
+        "age": {
+          "type": "cds.Integer"
+        },
+        "disease": {
+          "type": "cds.String"
+        },
+        "doctor": {
+          "type": "cds.Association",
+          "target": "HospitalService.Doctors",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "HospitalService.Specializations": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "hospital.Specializations"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "specializationName": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "cds.outbox.Messages": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "timestamp": {
+          "type": "cds.Timestamp"
+        },
+        "target": {
+          "type": "cds.String"
+        },
+        "msg": {
+          "type": "cds.LargeString"
+        },
+        "attempts": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "partition": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "lastError": {
+          "type": "cds.LargeString"
+        },
+        "lastAttemptTimestamp": {
+          "type": "cds.Timestamp"
+        },
+        "status": {
+          "type": "cds.String",
+          "length": 23
+        },
+        "task": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "appid": {
+          "type": "cds.String",
+          "length": 255
+        }
+      }
+    }
+  },
+  "meta": {
+    "creator": "CDS Compiler v6.9.2",
+    "compilerVersion": "6.9.2",
+    "compilerCsnFlavor": "inferred",
+    "flavor": "inferred"
+  },
+  "$version": "2.0"
+}

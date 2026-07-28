@@ -1,0 +1,263 @@
+{
+  "definitions": {
+    "Employee": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "Name": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "Age": {
+          "type": "cds.Integer"
+        },
+        "Department": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "Salary": {
+          "type": "cds.Decimal",
+          "precision": 10,
+          "scale": 2
+        },
+        "Status": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "LeaveBalance": {
+          "type": "cds.Integer"
+        },
+        "Email": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "JoiningDate": {
+          "type": "cds.Date"
+        }
+      }
+    },
+    "employee": {
+      "@source": "srv/service.cds",
+      "kind": "service"
+    },
+    "employee.Employees": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "Employee"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "Name": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "Age": {
+          "type": "cds.Integer"
+        },
+        "Department": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "Salary": {
+          "type": "cds.Decimal",
+          "precision": 10,
+          "scale": 2
+        },
+        "Status": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "LeaveBalance": {
+          "type": "cds.Integer"
+        },
+        "Email": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "JoiningDate": {
+          "type": "cds.Date"
+        }
+      }
+    },
+    "employee.getTotalEmployees": {
+      "kind": "function",
+      "returns": {
+        "type": "cds.Integer"
+      }
+    },
+    "employee.getEmployeeSalary": {
+      "kind": "function",
+      "params": {
+        "empId": {
+          "type": "cds.Integer"
+        }
+      },
+      "returns": {
+        "type": "cds.Decimal",
+        "precision": 10,
+        "scale": 2
+      }
+    },
+    "employee.getEmployeesByDepartment": {
+      "kind": "function",
+      "params": {
+        "dept": {
+          "type": "cds.String"
+        }
+      },
+      "returns": {
+        "items": {
+          "type": "employee.Employees"
+        }
+      }
+    },
+    "employee.getActiveEmployees": {
+      "kind": "function",
+      "returns": {
+        "items": {
+          "type": "employee.Employees"
+        }
+      }
+    },
+    "employee.checkLeaveBalance": {
+      "kind": "function",
+      "params": {
+        "empId": {
+          "type": "cds.Integer"
+        }
+      },
+      "returns": {
+        "type": "cds.Integer"
+      }
+    },
+    "employee.increaseSalary": {
+      "kind": "action",
+      "params": {
+        "empId": {
+          "type": "cds.Integer"
+        },
+        "amount": {
+          "type": "cds.Decimal",
+          "precision": 10,
+          "scale": 2
+        }
+      },
+      "returns": {
+        "type": "cds.String"
+      }
+    },
+    "employee.requestLeave": {
+      "kind": "action",
+      "params": {
+        "empId": {
+          "type": "cds.Integer"
+        },
+        "days": {
+          "type": "cds.Integer"
+        }
+      },
+      "returns": {
+        "type": "cds.String"
+      }
+    },
+    "employee.changeEmployeeStatus": {
+      "kind": "action",
+      "params": {
+        "empId": {
+          "type": "cds.Integer"
+        },
+        "newStatus": {
+          "type": "cds.String"
+        }
+      },
+      "returns": {
+        "type": "cds.String"
+      }
+    },
+    "employee.transferDepartment": {
+      "kind": "action",
+      "params": {
+        "empId": {
+          "type": "cds.Integer"
+        },
+        "newDepartment": {
+          "type": "cds.String"
+        }
+      },
+      "returns": {
+        "type": "cds.String"
+      }
+    },
+    "employee.deleteInactiveEmployees": {
+      "kind": "action",
+      "returns": {
+        "type": "cds.String"
+      }
+    },
+    "cds.outbox.Messages": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "timestamp": {
+          "type": "cds.Timestamp"
+        },
+        "target": {
+          "type": "cds.String"
+        },
+        "msg": {
+          "type": "cds.LargeString"
+        },
+        "attempts": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "partition": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "lastError": {
+          "type": "cds.LargeString"
+        },
+        "lastAttemptTimestamp": {
+          "type": "cds.Timestamp"
+        },
+        "status": {
+          "type": "cds.String",
+          "length": 23
+        },
+        "task": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "appid": {
+          "type": "cds.String",
+          "length": 255
+        }
+      }
+    }
+  },
+  "meta": {
+    "creator": "CDS Compiler v6.9.2",
+    "compilerVersion": "6.9.2",
+    "compilerCsnFlavor": "inferred",
+    "flavor": "inferred"
+  },
+  "$version": "2.0"
+}

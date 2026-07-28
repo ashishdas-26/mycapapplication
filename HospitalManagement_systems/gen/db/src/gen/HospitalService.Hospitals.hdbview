@@ -1,0 +1,5 @@
+VIEW HospitalService_Hospitals AS SELECT
+  Hospitals_0.ID,
+  Hospitals_0.name,
+  Hospitals_0.location
+FROM hospital_Hospitals AS Hospitals_0

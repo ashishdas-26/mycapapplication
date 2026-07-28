@@ -1,0 +1,320 @@
+<mvc:View
+    controllerName="com.bb.ems.controller.newemp"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns:unified="sap.ui.unified"
+  >
+
+    <Page title="Create Employee">
+
+        <content>
+
+            <IconTabBar expanded="true">
+
+                <items>
+
+                    <!-- Employee Information -->
+                    <IconTabFilter text="Employee Info">
+
+                        <f:SimpleForm
+                            editable="true"
+                            layout="ResponsiveGridLayout"
+                            title="Employee Information"
+                            columnsXL="2"
+                            columnsL="2"
+                            columnsM="2">
+
+                            <f:content>
+                                <core:Title text="" />
+                                <Label text="First Name"/>
+                                <Input value="{employee>/firstName}"/>
+
+                                <Label text="Last Name"/>
+                                <Input value="{employee>/lastName}"/>
+
+                                <Label text="Email"/>
+                                <Input value="{employee>/email}"/>
+
+                                <Label text="Official Email"/>
+                                <Input value="{employee>/officialEmail}"/>
+
+                                <Label text="Phone"/>
+                                <Input value="{employee>/phone}"/>
+
+                                <Label text="Aadhar Number"/>
+                                <Input value="{employee>/aadharNo}"/>
+
+                                <Label text="PAN Number"/>
+                                <Input value="{employee>/panNumber}"/>
+
+                                <Label text="Joining Date"/>
+                                <DatePicker
+                                    width="100%"
+                                    dateValue="{employee>/joiningDate}"/>
+
+                                <core:Title text="" />
+                                <Label text="Experience"/>
+                                <Input value="{employee>/experience}"/>
+
+                                <Label text="Source Of Hire"/>
+                                <Input value="{employee>/sourceOfHire}"/>
+
+                                <Label text="Highest Qualification"/>
+                                <Input value="{employee>/highestQualification}"/>
+
+                                <Label text="Skill Set"/>
+                                <Input value="{employee>/skillSet}"/>
+
+                                <Label text="Current Salary"/>
+                                <Input
+                                    value="{employee>/currentSalary}"
+                                    type="Number"/>
+
+                                <Label text="Photo"/>
+                                <unified:FileUploader width="100%"/>
+
+                                <Label text="Offer Letter"/>
+                                <unified:FileUploader width="100%"/>
+                            </f:content>
+
+                        </f:SimpleForm>
+
+                    </IconTabFilter>
+
+                    <!-- Organization -->
+                    <IconTabFilter text="Organization">
+
+                        <f:SimpleForm
+                            editable="true"
+                            layout="ResponsiveGridLayout"
+                            title="Organization Details"
+                            columnsXL="2"
+                            columnsL="2"
+                            columnsM="2">
+                          <f:content>
+                            <core:Title text="" />
+                <Label text="Department"/>
+                   <Select
+                    width="100%"
+                    selectedKey="{employee>/department_ID}"
+                    items="{/Departments}"
+                    forceSelection="false">
+
+                    <core:Item
+                        key=""
+                        text="Select Department"/>
+
+                    <core:Item
+                        key="{ID}"
+                        text="{departmentName}" />
+                </Select>
+
+                <Label text="Designation"/>
+                   <Select
+                    width="100%"
+                    selectedKey="{employee>/designation_ID}"
+                    items="{/Designations}"
+                    forceSelection="false">
+
+                    <core:Item
+                        key=""
+                        text="Select Designation"/>
+
+                    <core:Item
+                        key="{ID}"
+                        text="{designationName}" />
+                </Select>
+
+                <Label text="Location"/>
+
+                    <Select
+                        width="100%"
+                        selectedKey="{employee>/location_ID}"
+                        items="{/Locations}"
+                        forceSelection="false">
+
+                        <core:Item
+                            key=""
+                            text="Select Location"/>
+
+                        <core:Item
+                            key="{ID}"
+                            text="{locationName}" />
+                    </Select>
+
+                <core:Title text="" />
+                           </f:content>
+
+                        </f:SimpleForm>
+
+                    </IconTabFilter>
+
+                    <!-- Address -->
+                    <IconTabFilter text="Address">
+
+                        <f:SimpleForm
+                            editable="true"
+                            layout="ResponsiveGridLayout"
+                            title="Address Details"
+                            columnsXL="2"
+                            columnsL="2"
+                            columnsM="2">
+                         <f:content>
+                                  <core:Title text="" />
+                            <Label text="Address Line 1"/>
+                            <Input value="{address>/addressLine1}"/>
+
+                            <Label text="Address Line 2"/>
+                            <Input value="{address>/addressLine2}"/>
+
+                            <Label text="City"/>
+                            <Input value="{address>/city}"/>
+
+                            <Label text="State"/>
+                            <Input value="{address>/state}"/>
+
+                            <Label text="Country"/>
+                            <Input value="{address>/country}"/>
+
+                            <Label text="Postal Code"/>
+                            <Input value="{address>/postalCode}"/>
+                               <core:Title text="" />
+
+                           </f:content>
+                        </f:SimpleForm>
+
+                    </IconTabFilter>
+
+                    <!-- Education -->
+                    <IconTabFilter text="Education">
+
+                        <VBox class="sapUiSmallMargin">
+
+                            <Table items="{education>/EducationalDetails}">
+
+                                <columns>
+                                    <Column>
+                                        <Text text="Institution"/>
+                                    </Column>
+                                    <Column>
+                                        <Text text="Degree"/>
+                                    </Column>
+                                    <Column>
+                                        <Text text="Field Of Study"/>
+                                    </Column>
+                                    <Column>
+                                        <Text text="Completion Date"/>
+                                    </Column>
+                                </columns>
+
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+
+                                            <Input value="{education>institution}"/>
+
+                                            <Input value="{education>degree}"/>
+
+                                            <Input value="{education>fieldOfStudy}"/>
+
+                                        <DatePicker
+                                            width="100%"
+                                            value="{education>completionDate}"
+                                            valueFormat="yyyy-MM-dd"
+                                            displayFormat="dd-MM-yyyy"/>
+
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+
+                            </Table>
+
+                            <Button
+                                text="Add Education"
+                                icon="sap-icon://add"
+                                press=".onAddEducation"/>
+
+                        </VBox>
+
+                    </IconTabFilter>
+
+                    <!-- Experience -->
+                    <IconTabFilter text="Experience">
+
+                        <VBox class="sapUiSmallMargin">
+
+                            <Table items="{experience>/ExperienceDetails}">
+
+                                <columns>
+                                    <Column>
+                                        <Text text="Company"/>
+                                    </Column>
+                                    <Column>
+                                        <Text text="Occupation"/>
+                                    </Column>
+                                    <Column>
+                                        <Text text="Duration"/>
+                                    </Column>
+                                    <Column>
+                                        <Text text="Status"/>
+                                    </Column>
+                                </columns>
+
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+
+                                            <Input value="{experience>company}"/>
+
+                                            <Input value="{experience>occupation}"/>
+
+                                            <Input value="{experience>duration}"/>
+
+                                            <Input value="{experience>status}"/>
+
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+
+                            </Table>
+
+                            <Button
+                                text="Add Experience"
+                                icon="sap-icon://add"
+                                press=".onAddExperience"/>
+
+                        </VBox>
+
+                    </IconTabFilter>
+
+                </items>
+
+            </IconTabBar>
+
+        </content>
+
+        <footer>
+
+            <Toolbar>
+
+                <ToolbarSpacer/>
+
+                <Button
+                    text="Cancel"
+                    type="Transparent"/>
+
+                <Button
+                    text="Register"
+                    type="Emphasized"
+                    press=".onCreateEmployee"/>
+
+            </Toolbar>
+
+        </footer>
+
+    </Page>
+
+</mvc:View>

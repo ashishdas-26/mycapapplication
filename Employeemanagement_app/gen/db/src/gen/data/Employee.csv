@@ -1,0 +1,5 @@
+ID,Name,Age,Department,Salary,Status,LeaveBalance,Email,JoiningDate
+1,Ashish,25,IT,50000,Active,12,ashish@gmail.com,2026-05-20
+2,Rahul,28,HR,45000,Active,10,rahul@gmail.com,2026-05-18
+3,Amit,30,Finance,60000,Inactive,5,amit@gmail.com,2026-05-10
+4,Sneha,27,IT,55000,Active,8,sneha@gmail.com,2026-05-15

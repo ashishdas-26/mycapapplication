@@ -1,0 +1,153 @@
+<mvc:View
+    controllerName="com.bb.ems.controller.TaskTracker"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+
+    <VBox class="sapUiMediumMargin">
+
+        <!-- Summary Cards -->
+        <HBox justifyContent="SpaceAround" class="sapUiMediumMarginBottom">
+
+            <VBox class="taskCard">
+                <Avatar
+                    displayShape="Circle"
+                    displaySize="M"
+                    src="sap-icon://document-text"/>
+                <Title text="Open Tasks"/>
+                <Text text="5" class="cardNumber"/>
+            </VBox>
+
+            <VBox class="taskCard">
+                <Avatar
+                    displayShape="Circle"
+                    displaySize="M"
+                    src="sap-icon://pending"/>
+                <Title text="In Progress"/>
+                <Text text="3" class="cardNumber"/>
+            </VBox>
+
+            <VBox class="taskCard">
+                <Avatar
+                    displayShape="Circle"
+                    displaySize="M"
+                    src="sap-icon://accept"/>
+                <Title text="Completed"/>
+                <Text text="8" class="cardNumber"/>
+            </VBox>
+
+        </HBox>
+
+        <!-- Header -->
+        <OverflowToolbar>
+            <Title text="Task Tracker"/>
+            <ToolbarSpacer/>
+            <Button
+                text="Add New Task"
+                icon="sap-icon://add"
+                type="Emphasized"
+                press=".onAddTask"/>
+        </OverflowToolbar>
+
+        <!-- Table -->
+
+    <ScrollContainer
+    width="100%"
+    height="500px"
+    horizontal="true"
+    vertical="true"
+    class="sapUiMediumMarginTop">
+
+        <Table
+            id="taskTable"
+            class="sapUiMediumMarginTop blueTable"
+            items="{
+                path: '/Tasks'
+            }">
+
+            <columns>
+
+                <Column>
+                    <Text text="Project Name"/>
+                </Column>
+
+                <Column>
+                    <Text text="Task Details"/>
+                </Column>
+
+                <Column>
+                    <Text text="Assigned Date"/>
+                </Column>
+
+                <Column>
+                    <Text text="Due Date"/>
+                </Column>
+
+                <Column>
+                    <Text text="Priority"/>
+                </Column>
+
+                <Column>
+                    <Text text="Status"/>
+                </Column>
+
+                <Column>
+                    <Text text="Assigned By"/>
+                </Column>
+
+                <Column>
+                    <Text text="Close Task"/>
+                </Column>
+
+            </columns>
+
+            <items>
+
+                <ColumnListItem>
+
+                    <cells>
+
+                        <Text text="{projectName}"/>
+
+                        <Text text="{taskDetails}"/>
+
+                        <Text text="{assignedDate}"/>
+
+                        <Text text="{dueDate}"/>
+
+                        <ObjectStatus
+                            text="{priority}"
+                            state="{
+                                path:'priority',
+                                formatter: '.priorityState'
+                            }"/>
+                       <ObjectStatus
+                            text="{status}"
+                            state="{
+                                path:'status',
+                                formatter: '.statusState'
+                            }"/>
+
+                        <Text text="{assignedBy}"/>
+
+                        <ObjectStatus
+                            text="{
+                                path:'status',
+                                formatter: '.closeTaskText'
+                            }"
+                            state="{
+                                path:'status',
+                                formatter: '.closeTaskState'
+                            }"/>
+
+                    </cells>
+
+                </ColumnListItem>
+
+            </items>
+
+        </Table>
+    </ScrollContainer>
+    </VBox>
+
+</mvc:View>

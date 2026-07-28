@@ -1,0 +1,1 @@
+{"version":3,"file":"formatter.js","names":["sap","ui","define","ratings","value","parseFloat","toFixed"],"sources":["formatter-dbg.js"],"mappings":"AAAAA,IAAIC,GAAGC,OAAO,GAAI,KACjB,aAEA,MAAO,CACNC,QAAS,SAAUC,GACjB,GAAIA,EAAO,CACP,OAAOC,WAAWD,GAAOE,QAAQ,EACrC,CACA,OAAOF,CACX","ignoreList":[]}

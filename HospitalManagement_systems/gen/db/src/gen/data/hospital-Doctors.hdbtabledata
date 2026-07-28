@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "imports": [
+    {
+      "target_table": "HOSPITAL_DOCTORS",
+      "source_data": {
+        "data_type": "CSV",
+        "file_name": "hospital-Doctors.csv",
+        "has_header": true,
+        "type_config": {
+          "delimiter": ","
+        }
+      },
+      "import_settings": {
+        "import_columns": [
+          "ID",
+          "DOCTORNAME",
+          "EXPERIENCE",
+          "HOSPITAL_ID",
+          "SPECIALIZATION_ID"
+        ],
+        "include_filter": []
+      },
+      "column_mappings": {
+        "ID": "ID",
+        "DOCTORNAME": "doctorName",
+        "EXPERIENCE": "experience",
+        "HOSPITAL_ID": "hospital_ID",
+        "SPECIALIZATION_ID": "specialization_ID"
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+COLUMN TABLE hospital_Specializations (
+  ID INTEGER NOT NULL,
+  specializationName NVARCHAR(5000),
+  PRIMARY KEY(ID)
+)

@@ -1,0 +1,11 @@
+VIEW employee_Employees AS SELECT
+  Employee_0.ID,
+  Employee_0.Name,
+  Employee_0.Age,
+  Employee_0.Department,
+  Employee_0.Salary,
+  Employee_0.Status,
+  Employee_0.LeaveBalance,
+  Employee_0.Email,
+  Employee_0.JoiningDate
+FROM Employee AS Employee_0

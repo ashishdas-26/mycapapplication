@@ -1,0 +1,102 @@
+<mvc:View
+    controllerName="com.bb.ems.controller.Approvals"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page title="Manager Approval">
+
+        <content>
+
+            <Table
+                id="approvalTable"
+                items="{/LeaveRequests}">
+
+                <columns>
+
+                    <Column>
+                        <Text text="Employee"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="Leave Type"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="From Date"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="To Date"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="Days"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="Reason"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="Status"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="Action"/>
+                    </Column>
+
+                </columns>
+
+                <items>
+
+                    <ColumnListItem>
+
+                        <cells>
+
+                            <Text text="{employeeName}"/>
+
+                            <Text text="{leaveType}"/>
+
+                            <Text text="{fromDate}"/>
+
+                            <Text text="{toDate}"/>
+
+                            <Text text="{numberOfDays}"/>
+
+                            <Text text="{reason}"/>
+
+                            <ObjectStatus
+                                text="{status}"
+                                state="{
+                                    path:'status',
+                                    formatter:'.getStatusState'
+                                }"/>
+
+                            <HBox>
+
+                                <Button
+                                    icon="sap-icon://accept"
+                                    type="Accept"
+                                    press="onApprove"/>
+
+                                <Button
+                                    icon="sap-icon://decline"
+                                    type="Reject"
+                                    class="sapUiTinyMarginBegin"
+                                    press="onReject"/>
+
+                            </HBox>
+
+                        </cells>
+
+                    </ColumnListItem>
+
+                </items>
+
+            </Table>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

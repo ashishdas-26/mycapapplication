@@ -1,0 +1,7 @@
+VIEW StudentService_students AS SELECT
+  students_0.ID,
+  students_0.Name,
+  students_0.Job,
+  students_0.Country,
+  students_0.PhoneNumber
+FROM student_students AS students_0

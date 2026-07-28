@@ -1,0 +1,382 @@
+/* Enter your custom styles here */
+
+.smallTile {
+    height: 90px !important;
+}
+
+.smallTile .sapMGTContent {
+    padding-top: 0.5rem !important;
+}
+
+.rectTile {
+    border-radius: 0 !important;
+}
+
+.rectTile .sapMGT {
+    border-radius: 0 !important;
+}
+
+.rectTile .sapMGenericTile {
+    border-radius: 0 !important;
+}
+
+.kpiTile {
+    width: 100% !important;
+    height: 9rem !important;
+    min-width: 0 !important;
+}
+
+/* Force GenericTile to occupy parent width */
+.kpiTile.sapMGT,
+.kpiTile.sapMGenericTile {
+    width: 100% !important;
+}
+
+.kpiTile .sapMGTContent {
+    text-align: center !important;
+}
+
+.kpiTile .sapMNC {
+    width: 100% !important;
+    text-align: center !important;
+}
+
+/* Holiday dates - full red background */
+.sapUiCalItemType01 .sapUiCalItemText {
+    background-color: #cc0000 !important;
+    color: #ffffff !important;
+    border-radius: 50%;
+}
+
+/* Selected holiday */
+.sapUiCalItemType01.sapUiCalItemSel .sapUiCalItemText {
+    background-color: #cc0000 !important;
+    color: #ffffff !important;
+}
+
+
+
+/* myLeaveRequests */
+
+.sapMTable {
+    background: #ffffff;
+}
+
+.sapMObjStatusSuccess {
+    font-weight: bold;
+}
+
+.sapMObjStatusWarning {
+    font-weight: bold;
+}
+
+.sapMObjStatusError {
+    font-weight: bold;
+}
+
+.rectTile {
+    pointer-events: none;
+}
+
+
+.sapMGT:focus,
+.sapMGT:focus-visible,
+.sapMGTFocusDiv {
+    outline: none !important;
+    border: none !important;
+}
+
+.sapMGT {
+    box-shadow: none !important;
+}
+
+
+.kpiNumber {
+    font-size: 2.5rem !important;
+    font-weight: 700 !important;
+    color: #0a6ed1 !important;
+}
+
+.kpiText {
+    font-size: 1.25rem !important;
+    font-weight: 600 !important;
+    color: #0a6ed1 !important;
+}
+
+.kpiCenterBox {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center !important;
+    align-items: center !important;
+    height: 100%;
+    width: 100%;
+    padding-bottom: 15px;
+}
+
+
+.taskCard{
+    width:220px;
+    height:150px;
+    background:white;
+    border-radius:15px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.15);
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+}
+
+.taskCard .sapFAvatar{
+    background:#1976d2;
+    color:white;
+}
+
+.cardNumber{
+    font-size:2rem;
+    font-weight:bold;
+}
+
+
+
+
+
+/* apply leave request */
+
+/* Page Background */
+.sapMPage {
+    background: #f4f6f9;
+}
+
+/* Leave Panel */
+.leavePanel {
+    max-width: 1100px;
+    margin: 2rem auto !important;
+    border-radius: 20px;
+    overflow: hidden;
+    border: none !important;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+/* Header */
+.leavePanel .sapMPanelHdr {
+    background: #0a6ed1;
+    color: white !important;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 1rem;
+}
+
+/* Labels */
+.leavePanel .sapMLabel {
+    color: #475569;
+    font-weight: 600;
+    margin-bottom: .3rem;
+}
+
+/* Inputs */
+.leavePanel .sapMInputBaseContentWrapper,
+.leavePanel .sapMSlt,
+.leavePanel .sapMTextAreaInner {
+    background: #fafafa;
+    border: 1px solid #d6dce5 !important;
+    border-radius: 12px !important;
+    transition: .3s;
+}
+
+/* Focus */
+.leavePanel .sapMInputBaseContentWrapper:focus-within,
+.leavePanel .sapMSlt:focus-within,
+.leavePanel .sapMTextAreaInner:focus {
+    border-color: #0a6ed1 !important;
+    box-shadow: 0 0 0 3px rgba(10,110,209,.15);
+}
+
+/* Space between rows */
+.leavePanel .sapMHBox {
+    margin-bottom: 1rem;
+}
+
+/* Buttons */
+.sapMBtn {
+    border-radius: 12px !important;
+}
+
+.sapMBtnEmphasized {
+    border-radius: 12px !important;
+}
+
+.sapMOverflowToolbar {
+    background: transparent;
+    border: none;
+}
+
+
+
+
+
+
+
+
+
+
+/* task tracker */
+
+/* Table Container */
+.blueTable {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+}
+
+/* Table Header */
+.blueTable .sapMListTblHeaderCell {
+    background: #0a6ed1 !important;
+    border: none !important;
+}
+
+.blueTable .sapMListTblHeaderCell .sapMText {
+    color: #ffffff !important;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Table Rows */
+.blueTable .sapMListTblRow {
+    transition: all 0.2s ease;
+}
+
+/* Alternate Row Colors */
+.blueTable .sapMListTblRow:nth-child(even) {
+    background: #f8fbff;
+}
+
+/* Hover Effect */
+.blueTable .sapMListTblRow:hover {
+    background: #e8f3ff !important;
+}
+
+/* Cell Text */
+.blueTable .sapMText,
+.blueTable .sapMObjStatus {
+    font-size: 13px;
+}
+
+/* Borders between rows */
+.blueTable .sapMListTblRow {
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* Rounded Header Corners */
+.blueTable .sapMListTblHeaderCell:first-child {
+    border-top-left-radius: 16px;
+}
+
+.blueTable .sapMListTblHeaderCell:last-child {
+    border-top-right-radius: 16px;
+}
+
+/* Priority and Status text bold */
+.sapMObjStatusSuccess,
+.sapMObjStatusWarning,
+.sapMObjStatusError {
+    font-weight: 700;
+}
+
+/* Smooth Scrolling */
+.sapMListTbl {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+/* Slight padding for cells */
+.sapMListTblCell {
+    padding-top: 0.9rem !important;
+    padding-bottom: 0.9rem !important;
+}
+
+
+
+/* Login Page Background */
+.loginAvatar {
+
+    margin-bottom: 15px;
+
+    background-color: #ffffff;
+
+}
+
+
+.loginAvatar .sapFAvatarImageHolder {
+
+    background-size: 100% !important;
+
+    background-repeat: no-repeat;
+
+    background-position: center;
+
+}
+
+.sapMPage {
+
+    background-image: url("../images/login-bg.png") !important;
+
+    background-size: cover;
+
+    background-position: center;
+
+}
+
+.loginPanel .sapMPanelHdr {
+
+    text-align: center !important;
+
+    color: #131314 !important;
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+}
+
+.loginButton {
+
+    width: 100% !important;
+
+}
+
+
+.loginButton .sapMBtnInner {
+
+    height: 38px !important;
+
+    border-radius: 4px !important;
+
+    font-size: 15px;
+
+}
+
+.loginButton {
+
+    width: 140px !important;
+
+    margin-top: 20px;
+
+}
+
+
+.loginButton .sapMBtnInner {
+
+    width: 140px !important;
+
+    height: 30px !important;
+
+    line-height: 40px !important;
+
+    text-align: center !important;
+
+    border-radius: 6px !important;
+
+    font-size: 16px;
+
+}

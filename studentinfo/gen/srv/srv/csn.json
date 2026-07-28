@@ -1,0 +1,121 @@
+{
+  "namespace": "student",
+  "definitions": {
+    "student.students": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "Name": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "Job": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "Country": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "PhoneNumber": {
+          "type": "cds.String",
+          "length": 20
+        }
+      }
+    },
+    "StudentService": {
+      "@source": "srv/service.cds",
+      "kind": "service"
+    },
+    "StudentService.students": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "student.students"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "Name": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "Job": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "Country": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "PhoneNumber": {
+          "type": "cds.String",
+          "length": 20
+        }
+      }
+    },
+    "cds.outbox.Messages": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "timestamp": {
+          "type": "cds.Timestamp"
+        },
+        "target": {
+          "type": "cds.String"
+        },
+        "msg": {
+          "type": "cds.LargeString"
+        },
+        "attempts": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "partition": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "lastError": {
+          "type": "cds.LargeString"
+        },
+        "lastAttemptTimestamp": {
+          "type": "cds.Timestamp"
+        },
+        "status": {
+          "type": "cds.String",
+          "length": 23
+        },
+        "task": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "appid": {
+          "type": "cds.String",
+          "length": 255
+        }
+      }
+    }
+  },
+  "meta": {
+    "creator": "CDS Compiler v6.9.2",
+    "compilerVersion": "6.9.2",
+    "compilerCsnFlavor": "inferred",
+    "flavor": "inferred"
+  },
+  "$version": "2.0"
+}

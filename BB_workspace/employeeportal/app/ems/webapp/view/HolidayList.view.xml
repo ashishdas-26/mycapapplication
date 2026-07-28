@@ -1,0 +1,132 @@
+<mvc:View
+    controllerName="com.bb.ems.controller.HolidayList"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:u="sap.ui.unified">
+
+
+    <Page
+        title="Holiday Calendar"
+        enableScrolling="false">
+
+
+        <content>
+
+
+            <FlexBox
+
+                width="100%"
+
+                height="100%"
+
+                wrap="Wrap"
+
+                justifyContent="Center"
+
+                alignItems="Stretch"
+
+                class="sapUiContentPadding sapUiMediumMarginTop">
+
+
+
+                <!-- CALENDAR SECTION -->
+
+
+                <VBox
+
+                    width="70%"
+
+                    height="100%"
+
+                    class="sapUiSmallMarginEnd">
+
+
+
+                    <u:Calendar
+
+                        id="calendar"
+
+                        width="100%"
+
+                        showWeekNumbers="false"
+
+                        select=".handleCalendarSelect"/>
+
+
+
+                    <u:CalendarLegend
+
+                        class="sapUiSmallMarginTop">
+
+
+                        <u:items>
+
+
+                            <u:CalendarLegendItem
+
+                                text="Holiday"
+
+                                type="Type01"/>
+
+
+                        </u:items>
+
+
+                    </u:CalendarLegend>
+
+
+
+                </VBox>
+
+
+
+
+
+
+                <!-- HOLIDAY LIST SECTION -->
+
+
+                <VBox
+
+                    width="25%"
+
+                    height="100%">
+
+
+
+                    <List
+
+                        id="holidayList"
+
+                        items="{holidayModel>/Holidays}">
+
+
+
+                        <StandardListItem
+
+                            title="{holidayModel>holidayName}"
+
+                            description="{holidayModel>holidayDate}"
+
+                            icon="sap-icon://calendar"/>
+
+
+                    </List>
+
+
+
+                </VBox>
+
+
+
+            </FlexBox>
+
+
+
+        </content>
+
+
+    </Page>
+
+
+</mvc:View>

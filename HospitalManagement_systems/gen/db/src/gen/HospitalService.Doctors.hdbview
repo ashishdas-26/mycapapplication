@@ -1,0 +1,7 @@
+VIEW HospitalService_Doctors AS SELECT
+  Doctors_0.ID,
+  Doctors_0.doctorName,
+  Doctors_0.experience,
+  Doctors_0.hospital_ID,
+  Doctors_0.specialization_ID
+FROM hospital_Doctors AS Doctors_0

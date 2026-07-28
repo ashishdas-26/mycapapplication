@@ -1,0 +1,12 @@
+COLUMN TABLE Employee (
+  ID INTEGER NOT NULL,
+  Name NVARCHAR(100),
+  Age INTEGER,
+  Department NVARCHAR(50),
+  Salary DECIMAL(10, 2),
+  Status NVARCHAR(20),
+  LeaveBalance INTEGER,
+  Email NVARCHAR(100),
+  JoiningDate DATE,
+  PRIMARY KEY(ID)
+)

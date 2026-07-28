@@ -1,0 +1,488 @@
+<mvc:View
+    controllerName="com.bb.ems.controller.empdetail"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:form="sap.ui.layout.form">
+
+    <uxap:ObjectPageLayout id="employeeObjectPage">
+
+        <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle>
+
+                <uxap:expandedHeading>
+                    <HBox alignItems="Center">
+
+                      <Avatar
+                        displayShape="Circle"
+                        fallbackIcon="sap-icon://person-placeholder"
+                        class="sapUiSmallMarginEnd"
+                        displaySize="L"/>
+
+                        <VBox>
+                            <Title text="{firstName}" level="H2"/>
+                            <Text text="{designation/designationName}"/>
+                        </VBox>
+
+                    </HBox>
+                </uxap:expandedHeading>
+
+                <uxap:actions>
+
+    <Button
+        text="Edit Profile"
+        type="Emphasized"
+        visible="{= !${view>/editMode} }"
+        press="onEdit"/>
+
+    <Button
+        text="Save"
+        type="Accept"
+        visible="{view>/editMode}"
+        press="onSave"/>
+
+    <Button
+        text="Cancel"
+        type="Reject"
+        visible="{view>/editMode}"
+        press="onCancel"/>
+
+</uxap:actions>
+
+            </uxap:ObjectPageDynamicHeaderTitle>
+        </uxap:headerTitle>
+
+        <uxap:sections>
+
+            <uxap:ObjectPageSection title="Personal Information">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection>
+
+                        <form:SimpleForm
+                            editable="false"
+                            layout="ResponsiveGridLayout">
+
+                           <Label text="First Name"/>
+
+<Text
+    text="{firstName}"
+    visible="{= !${view>/editMode} }"/>
+
+<Input
+    value="{firstName}"
+    visible="{view>/editMode}"/>
+
+<Label text="Last Name"/>
+
+<Text
+    text="{lastName}"
+    visible="{= !${view>/editMode} }"/>
+
+<Input
+    value="{lastName}"
+    visible="{view>/editMode}"/>
+
+<Label text="Email"/>
+
+<Text
+    text="{email}"
+    visible="{= !${view>/editMode} }"/>
+
+<Input
+    value="{email}"
+    visible="{view>/editMode}"/>
+
+<Label text="Official Email"/>
+
+<Text
+    text="{officialEmail}"
+    visible="{= !${view>/editMode} }"/>
+
+<Input
+    value="{officialEmail}"
+    visible="{view>/editMode}"/>
+
+<Label text="Phone"/>
+
+<Text
+    text="{phone}"
+    visible="{= !${view>/editMode} }"/>
+
+<Input
+    value="{phone}"
+    visible="{view>/editMode}"/>
+
+<Label text="Aadhaar"/>
+
+<Text
+    text="{aadharNo}"
+    visible="{= !${view>/editMode} }"/>
+
+<Input
+    value="{aadharNo}"
+    visible="{view>/editMode}"/>
+
+<Label text="PAN"/>
+
+<Text
+    text="{panNumber}"
+    visible="{= !${view>/editMode} }"/>
+
+<Input
+    value="{panNumber}"
+    visible="{view>/editMode}"/>
+                        </form:SimpleForm>
+
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <uxap:ObjectPageSection title="Employment Information">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection>
+
+                        <form:SimpleForm
+                            editable="false"
+                            layout="ResponsiveGridLayout">
+
+                           <Label text="Department"/>
+
+<Text
+    text="{department/departmentName}"
+    visible="{= !${view>/editMode} }"/>
+
+<Input
+    value="{department/departmentName}"
+    visible="{view>/editMode}"/>
+
+<Label text="Designation"/>
+
+<Text
+    text="{designation/designationName}"
+    visible="{= !${view>/editMode} }"/>
+
+<Input
+    value="{designation/designationName}"
+    visible="{view>/editMode}"/>
+
+<Label text="Joining Date"/>
+
+<Text
+    text="{joiningDate}"
+    visible="{= !${view>/editMode} }"/>
+
+<DatePicker
+    value="{joiningDate}"
+    visible="{view>/editMode}"/>
+
+<Label text="Experience"/>
+
+<Text
+    text="{experience}"
+    visible="{= !${view>/editMode} }"/>
+
+<Input
+    value="{experience}"
+    visible="{view>/editMode}"/>
+
+<Label text="Highest Qualification"/>
+
+<Text
+    text="{highestQualification}"
+    visible="{= !${view>/editMode} }"/>
+
+<Input
+    value="{highestQualification}"
+    visible="{view>/editMode}"/>
+
+<Label text="Current Salary"/>
+
+<Text
+    text="{currentSalary}"
+    visible="{= !${view>/editMode} }"/>
+
+<Input
+    value="{currentSalary}"
+    visible="{view>/editMode}"/>
+
+                        </form:SimpleForm>
+
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <uxap:ObjectPageSection title="Location">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection>
+
+                        <form:SimpleForm
+                            editable="false"
+                            layout="ResponsiveGridLayout">
+
+                            <Label text="Location"/>
+
+<Text
+    text="{location/locationName}"
+    visible="{= !${view>/editMode} }"/>
+
+<Input
+    value="{location/locationName}"
+    visible="{view>/editMode}"/>
+
+<Label text="City"/>
+
+<Text
+    text="{location/city}"
+    visible="{= !${view>/editMode} }"/>
+
+<Input
+    value="{location/city}"
+    visible="{view>/editMode}"/>
+
+<Label text="State"/>
+
+<Text
+    text="{location/state}"
+    visible="{= !${view>/editMode} }"/>
+
+<Input
+    value="{location/state}"
+    visible="{view>/editMode}"/>
+
+<Label text="Country"/>
+
+<Text
+    text="{location/country}"
+    visible="{= !${view>/editMode} }"/>
+
+<Input
+    value="{location/country}"
+    visible="{view>/editMode}"/>
+
+                        </form:SimpleForm>
+
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <uxap:ObjectPageSection title="Address">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection>
+
+                        <form:SimpleForm
+                            editable="false"
+                            layout="ResponsiveGridLayout">
+
+                           <Label text="Address Line 1"/>
+
+<Text
+    text="{address/addressLine1}"
+    visible="{= !${view>/editMode} }"/>
+
+<Input
+    value="{address/addressLine1}"
+    visible="{view>/editMode}"/>
+
+<Label text="Address Line 2"/>
+
+<Text
+    text="{address/addressLine2}"
+    visible="{= !${view>/editMode} }"/>
+
+<Input
+    value="{address/addressLine2}"
+    visible="{view>/editMode}"/>
+
+<Label text="City"/>
+
+<Text
+    text="{address/city}"
+    visible="{= !${view>/editMode} }"/>
+
+<Input
+    value="{address/city}"
+    visible="{view>/editMode}"/>
+
+<Label text="State"/>
+
+<Text
+    text="{address/state}"
+    visible="{= !${view>/editMode} }"/>
+
+<Input
+    value="{address/state}"
+    visible="{view>/editMode}"/>
+
+<Label text="Country"/>
+
+<Text
+    text="{address/country}"
+    visible="{= !${view>/editMode} }"/>
+
+<Input
+    value="{address/country}"
+    visible="{view>/editMode}"/>
+
+<Label text="Postal Code"/>
+
+<Text
+    text="{address/postalCode}"
+    visible="{= !${view>/editMode} }"/>
+
+<Input
+    value="{address/postalCode}"
+    visible="{view>/editMode}"/>
+                        </form:SimpleForm>
+
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <uxap:ObjectPageSection title="Educational Details">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection>
+
+                        <Table items="{educationalDetails}">
+
+                            <columns>
+                                <Column>
+                                    <Text text="Institution"/>
+                                </Column>
+                                <Column>
+                                    <Text text="Degree"/>
+                                </Column>
+                                <Column>
+                                    <Text text="Field of Study"/>
+                                </Column>
+                                <Column>
+                                    <Text text="Completion Date"/>
+                                </Column>
+                            </columns>
+
+                            <items>
+                                <ColumnListItem>
+                                   <cells>
+
+    <VBox>
+        <Text
+            text="{institution}"
+            visible="{= !${view>/editMode} }"/>
+        <Input
+            value="{institution}"
+            visible="{view>/editMode}"/>
+    </VBox>
+
+    <VBox>
+        <Text
+            text="{degree}"
+            visible="{= !${view>/editMode} }"/>
+        <Input
+            value="{degree}"
+            visible="{view>/editMode}"/>
+    </VBox>
+
+    <VBox>
+        <Text
+            text="{fieldOfStudy}"
+            visible="{= !${view>/editMode} }"/>
+        <Input
+            value="{fieldOfStudy}"
+            visible="{view>/editMode}"/>
+    </VBox>
+
+    <VBox>
+        <Text
+            text="{completionDate}"
+            visible="{= !${view>/editMode} }"/>
+        <DatePicker
+            value="{completionDate}"
+            visible="{view>/editMode}"/>
+    </VBox>
+
+</cells>
+                                </ColumnListItem>
+                            </items>
+
+                        </Table>
+
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <uxap:ObjectPageSection title="Experience Details">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection>
+
+                        <Table items="{experienceDetails}">
+
+                            <columns>
+                                <Column>
+                                    <Text text="Company"/>
+                                </Column>
+                                <Column>
+                                    <Text text="Occupation"/>
+                                </Column>
+                                <Column>
+                                    <Text text="Duration"/>
+                                </Column>
+                                <Column>
+                                    <Text text="Status"/>
+                                </Column>
+                            </columns>
+
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+
+    <VBox>
+        <Text
+            text="{company}"
+            visible="{= !${view>/editMode} }"/>
+        <Input
+            value="{company}"
+            visible="{view>/editMode}"/>
+    </VBox>
+
+    <VBox>
+        <Text
+            text="{occupation}"
+            visible="{= !${view>/editMode} }"/>
+        <Input
+            value="{occupation}"
+            visible="{view>/editMode}"/>
+    </VBox>
+
+    <VBox>
+        <Text
+            text="{duration}"
+            visible="{= !${view>/editMode} }"/>
+        <Input
+            value="{duration}"
+            visible="{view>/editMode}"/>
+    </VBox>
+
+    <VBox>
+        <Text
+            text="{status}"
+            visible="{= !${view>/editMode} }"/>
+        <Input
+            value="{status}"
+            visible="{view>/editMode}"/>
+    </VBox>
+
+</cells>
+                            </ColumnListItem>
+                            </items>
+
+                        </Table>
+
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+        </uxap:sections>
+
+    </uxap:ObjectPageLayout>
+
+</mvc:View>

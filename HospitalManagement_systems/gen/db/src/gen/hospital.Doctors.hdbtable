@@ -1,0 +1,8 @@
+COLUMN TABLE hospital_Doctors (
+  ID INTEGER NOT NULL,
+  doctorName NVARCHAR(5000),
+  experience INTEGER,
+  hospital_ID INTEGER,
+  specialization_ID INTEGER,
+  PRIMARY KEY(ID)
+)

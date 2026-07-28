@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+    <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema Namespace="employee" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <Annotation Term="Core.Links">
+        <Collection>
+          <Record>
+            <PropertyValue Property="rel" String="author"/>
+            <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+          </Record>
+        </Collection>
+      </Annotation>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="Employees" EntityType="employee.Employees"/>
+        <FunctionImport Name="getTotalEmployees" Function="employee.getTotalEmployees"/>
+        <FunctionImport Name="getEmployeeSalary" Function="employee.getEmployeeSalary"/>
+        <FunctionImport Name="getEmployeesByDepartment" Function="employee.getEmployeesByDepartment" EntitySet="Employees"/>
+        <FunctionImport Name="getActiveEmployees" Function="employee.getActiveEmployees" EntitySet="Employees"/>
+        <FunctionImport Name="checkLeaveBalance" Function="employee.checkLeaveBalance"/>
+        <ActionImport Name="increaseSalary" Action="employee.increaseSalary"/>
+        <ActionImport Name="requestLeave" Action="employee.requestLeave"/>
+        <ActionImport Name="changeEmployeeStatus" Action="employee.changeEmployeeStatus"/>
+        <ActionImport Name="transferDepartment" Action="employee.transferDepartment"/>
+        <ActionImport Name="deleteInactiveEmployees" Action="employee.deleteInactiveEmployees"/>
+      </EntityContainer>
+      <EntityType Name="Employees">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="Name" Type="Edm.String" MaxLength="100"/>
+        <Property Name="Age" Type="Edm.Int32"/>
+        <Property Name="Department" Type="Edm.String" MaxLength="50"/>
+        <Property Name="Salary" Type="Edm.Decimal" Precision="10" Scale="2"/>
+        <Property Name="Status" Type="Edm.String" MaxLength="20"/>
+        <Property Name="LeaveBalance" Type="Edm.Int32"/>
+        <Property Name="Email" Type="Edm.String" MaxLength="100"/>
+        <Property Name="JoiningDate" Type="Edm.Date"/>
+      </EntityType>
+      <Function Name="getTotalEmployees" IsBound="false" IsComposable="false">
+        <ReturnType Type="Edm.Int32"/>
+      </Function>
+      <Function Name="getEmployeeSalary" IsBound="false" IsComposable="false">
+        <Parameter Name="empId" Type="Edm.Int32"/>
+        <ReturnType Type="Edm.Decimal" Precision="10" Scale="2"/>
+      </Function>
+      <Function Name="getEmployeesByDepartment" IsBound="false" IsComposable="false">
+        <Parameter Name="dept" Type="Edm.String"/>
+        <ReturnType Type="Collection(employee.Employees)"/>
+      </Function>
+      <Function Name="getActiveEmployees" IsBound="false" IsComposable="false">
+        <ReturnType Type="Collection(employee.Employees)"/>
+      </Function>
+      <Function Name="checkLeaveBalance" IsBound="false" IsComposable="false">
+        <Parameter Name="empId" Type="Edm.Int32"/>
+        <ReturnType Type="Edm.Int32"/>
+      </Function>
+      <Action Name="increaseSalary" IsBound="false">
+        <Parameter Name="empId" Type="Edm.Int32"/>
+        <Parameter Name="amount" Type="Edm.Decimal" Precision="10" Scale="2"/>
+        <ReturnType Type="Edm.String"/>
+      </Action>
+      <Action Name="requestLeave" IsBound="false">
+        <Parameter Name="empId" Type="Edm.Int32"/>
+        <Parameter Name="days" Type="Edm.Int32"/>
+        <ReturnType Type="Edm.String"/>
+      </Action>
+      <Action Name="changeEmployeeStatus" IsBound="false">
+        <Parameter Name="empId" Type="Edm.Int32"/>
+        <Parameter Name="newStatus" Type="Edm.String"/>
+        <ReturnType Type="Edm.String"/>
+      </Action>
+      <Action Name="transferDepartment" IsBound="false">
+        <Parameter Name="empId" Type="Edm.Int32"/>
+        <Parameter Name="newDepartment" Type="Edm.String"/>
+        <ReturnType Type="Edm.String"/>
+      </Action>
+      <Action Name="deleteInactiveEmployees" IsBound="false">
+        <ReturnType Type="Edm.String"/>
+      </Action>
+      <Annotations Target="employee.getEmployeeSalary(Edm.Int32)/empId">
+        <Annotation Term="Core.OptionalParameter">
+          <Record Type="Core.OptionalParameterType"/>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="employee.getEmployeesByDepartment(Edm.String)/dept">
+        <Annotation Term="Core.OptionalParameter">
+          <Record Type="Core.OptionalParameterType"/>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="employee.checkLeaveBalance(Edm.Int32)/empId">
+        <Annotation Term="Core.OptionalParameter">
+          <Record Type="Core.OptionalParameterType"/>
+        </Annotation>
+      </Annotations>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

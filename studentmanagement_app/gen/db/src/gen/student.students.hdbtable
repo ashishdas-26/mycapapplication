@@ -1,0 +1,8 @@
+COLUMN TABLE student_students (
+  ID INTEGER NOT NULL,
+  Name NVARCHAR(100),
+  Job NVARCHAR(100),
+  Country NVARCHAR(50),
+  PhoneNumber NVARCHAR(20),
+  PRIMARY KEY(ID)
+)
